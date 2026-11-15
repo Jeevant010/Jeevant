@@ -556,7 +556,7 @@ export async function executeTool(tool: string, args: any): Promise<ToolResult> 
         payload: { to, body },
         status: "pending",
       });
-      return { ok: true, result: `Queued ${channel} "${doc.title}" for approval. Nothing sent yet.` };
+      return { ok: true, result: `Queued ${channel} "${doc.title}" for approval. Open Approvals to review, edit, and send or call.` };
     }
 
     case "send_message_to": {
@@ -566,13 +566,23 @@ export async function executeTool(tool: string, args: any): Promise<ToolResult> 
       if (!name) return { ok: false, result: "Which contact?" };
 
       const contact: any = await Contact.findOne({ name: { $regex: name, $options: "i" } });
-      if (!contact) return { ok: false, result: `No contact named "${name}". Add them in /contacts.` };
+      if (!contact) {
+        return {
+          ok: false,
+          result: `No contact named "${name}". Ask the user for their phone or WhatsApp number, then save it with create_contact.`,
+        };
+      }
 
       const to =
         channel === "whatsapp"
           ? contact.whatsapp || contact.phone
           : contact.phone || contact.whatsapp;
-      if (!to) return { ok: false, result: `"${contact.name}" has no phone number saved.` };
+      if (!to) {
+        return {
+          ok: false,
+          result: `"${contact.name}" has no phone number saved. Ask the user for the number, then save it with create_contact.`,
+        };
+      }
 
       const guard = await evaluateExternalAction({ kind: channel, target: to, meta: { contact: contact.name } });
       if (!guard.allowed) return { ok: false, result: guard.reason };
@@ -584,7 +594,7 @@ export async function executeTool(tool: string, args: any): Promise<ToolResult> 
         payload: { to, body },
         status: "pending",
       });
-      return { ok: true, result: `Queued ${channel} to ${contact.name} for approval. Nothing sent yet.` };
+      return { ok: true, result: `Queued ${channel} to ${contact.name} for approval. Open Approvals to review, edit, and send or call.` };
     }
 
     case "remind": {

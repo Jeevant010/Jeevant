@@ -1,4 +1,4 @@
-# Personal Readiness — Jeevant OS 0.12.0
+# Personal Readiness — Jeevant OS 0.12.1
 
 This is the current, honest state for **one user: you**. It supersedes older
 feature docs that described earlier builds.
@@ -105,9 +105,9 @@ No new key was created for the assistant. The phone uses the live admin secret.
 
 Use this APK, not the older debug APK:
 
-- `/home/jeevant/Desktop/Jeevant/Jeevant-0.12.0-release.apk`
-- SHA-256: `e32aef7191cc01eca943d5b266f4dd9788133d681fe3efc3567ef6a42cbc7706`
-- Version: `0.12.0`, `versionCode 8`
+- `/home/jeevant/Desktop/Jeevant/Jeevant-0.12.1-release.apk`
+- SHA-256: `08c9dd4be3d918ff85c970c2f399a149ff688f1f11459784bbc94c477baff57e`
+- Version: `0.12.1`, `versionCode 9`
 - Release-signed; backups disabled; cleartext blocked except localhost.
 
 If you previously installed any debug build, uninstall it first. Android will not
@@ -157,9 +157,9 @@ Do these in order:
 8. “List approvals.”
 9. “Read my latest email.”
 10. “When am I free tomorrow afternoon?”
-11. “Message Rahul: hello.” → must queue an approval, not send.
+11. “Message Rahul: hello.” → queue; open Approvals, edit the text, then tap Approve & Send/Open.
 12. Voice: “Add task: voice works.” → executes locally.
-13. Voice: “Message Rahul: hello.” → queues approval; tap Approve separately.
+13. Voice: “Message Rahul: hello.” → queue; edit and execute from Approvals.
 14. Ask a general question twice → second may show provider `cache`.
 15. Settings → Reliability → run evals → expect 63/63.
 16. Turn on emergency stop → external action must fail.
@@ -183,7 +183,8 @@ Can:
 - ask for a briefing/day summary;
 - run multiple internal actions in one spoken request;
 - read mail/calendar when cloud AI is allowed;
-- queue messages/calls/emails/calendar blocks/posts for approval.
+- queue messages/calls/emails/calendar blocks/posts for approval;
+- review and edit a message or call in Approvals, then send/call/open WhatsApp with one tap.
 
 Cannot:
 - send an outbound message or make a call without a separate approval tap;
