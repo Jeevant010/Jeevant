@@ -26,7 +26,7 @@ export default async function ApprovalsPage() {
       icon={<CheckCheck className="h-6 w-6 text-amber-400" />}
       actions={
         <span className="stat-chip text-center">
-          <div className="text-[9px] uppercase tracking-widest text-shell-muted">Pending</div>
+          <div className="text-[10px] uppercase tracking-widest text-shell-muted">Pending</div>
           <div className="text-xl font-black text-amber-300">{pending.length}</div>
         </span>
       }
@@ -34,7 +34,7 @@ export default async function ApprovalsPage() {
       <section className="space-y-3">
         <h2 className="text-[10px] font-bold uppercase tracking-[0.25em] text-shell-muted">Pending</h2>
         {pending.length === 0 && (
-          <div className="panel-cyber p-8 text-center text-[11px] uppercase tracking-widest text-shell-muted/60">
+          <div className="panel-cyber p-8 text-center text-[11px] uppercase tracking-widest text-shell-muted">
             Nothing waiting. Requests from the assistant will appear here.
           </div>
         )}
@@ -43,14 +43,14 @@ export default async function ApprovalsPage() {
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div className="min-w-0">
                 <div className="flex items-center gap-2">
-                  <span className={`border px-2 py-0.5 text-[9px] font-bold uppercase tracking-widest ${STATUS_STYLE[item.status]}`}>
+                  <span className={`border px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest ${STATUS_STYLE[item.status]}`}>
                     {item.status}
                   </span>
-                  <span className="text-[9px] uppercase tracking-widest text-shell-muted">{item.kind}</span>
+                  <span className="text-[10px] uppercase tracking-widest text-shell-muted">{item.kind}</span>
                 </div>
                 <h3 className="mt-2 text-sm font-bold text-shell-text">{item.title}</h3>
                 {item.detail && <p className="mt-1 text-xs text-shell-muted">{item.detail}</p>}
-                <p className="mt-2 text-[10px] uppercase tracking-widest text-shell-muted/60">
+                <p className="mt-2 text-[10px] uppercase tracking-widest text-shell-muted">
                   <Clock className="mr-1 inline h-3 w-3" />
                   {new Date(item.createdAt).toLocaleString()}
                 </p>
@@ -77,14 +77,14 @@ export default async function ApprovalsPage() {
       <section className="mt-10 space-y-3">
         <h2 className="text-[10px] font-bold uppercase tracking-[0.25em] text-shell-muted">History</h2>
         {history.length === 0 && (
-          <div className="panel-cyber p-6 text-center text-[11px] uppercase tracking-widest text-shell-muted/60">
+          <div className="panel-cyber p-6 text-center text-[11px] uppercase tracking-widest text-shell-muted">
             No decisions yet.
           </div>
         )}
         {history.map((item: any) => (
           <article key={item._id} className="panel-cyber p-4">
             <div className="flex flex-wrap items-center gap-3">
-              <span className={`border px-2 py-0.5 text-[9px] font-bold uppercase tracking-widest ${STATUS_STYLE[item.status] || STATUS_STYLE.rejected}`}>
+              <span className={`border px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest ${STATUS_STYLE[item.status] || STATUS_STYLE.rejected}`}>
                 {item.status}
               </span>
               <span className="text-sm text-shell-text">{item.title}</span>
@@ -95,7 +95,7 @@ export default async function ApprovalsPage() {
                   {item.result}
                 </span>
               )}
-              <span className="ml-auto text-[10px] text-shell-muted/60">
+              <span className="ml-auto text-[10px] text-shell-muted">
                 {item.decidedAt ? new Date(item.decidedAt).toLocaleString() : ""}
               </span>
             </div>
