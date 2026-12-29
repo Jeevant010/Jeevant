@@ -27,7 +27,7 @@ export default function AgentPage() {
             <li><span className="text-shell-text">create_project</span> — add a project</li>
             <li><span className="text-shell-text">list_tasks</span> — show open work</li>
           </ul>
-          <div className="mt-5 border-t border-white/5 pt-4 text-[10px] uppercase tracking-widest text-shell-muted/70">
+          <div className="mt-5 border-t border-white/5 pt-4 text-[10px] uppercase tracking-widest text-shell-muted">
             Destructive actions never run without an explicit confirm.
           </div>
         </aside>
