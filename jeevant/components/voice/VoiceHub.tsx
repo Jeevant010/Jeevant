@@ -113,7 +113,7 @@ export default function VoiceHub({ initialCaptures, digest }: { initialCaptures:
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-bold text-shell-text">{message.name}</span>
                   {message.priority && message.priority !== "low" && (
-                    <span className="text-[9px] uppercase text-amber-400">{message.priority}</span>
+                    <span className="text-[10px] uppercase text-amber-400">{message.priority}</span>
                   )}
                 </div>
                 <p className="mt-1 line-clamp-2 text-shell-muted">{message.preview}</p>
@@ -129,7 +129,7 @@ export default function VoiceHub({ initialCaptures, digest }: { initialCaptures:
                 onClick={() => setActiveId(capture.id)}
                 className="block w-full border-b border-shell-border/40 pb-2 text-left text-xs hover:text-[color:var(--accent)]"
               >
-                <span className="text-[9px] uppercase tracking-widest text-[color:var(--accent)]">{capture.intent} · {capture.drafts} drafts</span>
+                <span className="text-[10px] uppercase tracking-widest text-[color:var(--accent)]">{capture.intent} · {capture.drafts} drafts</span>
                 <p className="mt-1 line-clamp-2 text-shell-muted">{capture.summary}</p>
               </button>
             ))}
@@ -183,13 +183,13 @@ export default function VoiceHub({ initialCaptures, digest }: { initialCaptures:
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[9px] uppercase tracking-widest text-[color:var(--accent)]">{capture.intent}</span>
-                  <span className="text-[9px] uppercase tracking-widest text-shell-muted">
+                  <span className="text-[10px] uppercase tracking-widest text-[color:var(--accent)]">{capture.intent}</span>
+                  <span className="text-[10px] uppercase tracking-widest text-shell-muted">
                     {capture.drafts.length} drafts
                   </span>
                 </div>
                 <p className="mt-2 line-clamp-2 text-xs text-shell-text">{capture.transcript || "(no transcript)"}</p>
-                <div className="mt-2 flex items-center justify-between text-[9px] uppercase tracking-widest text-shell-muted">
+                <div className="mt-2 flex items-center justify-between text-[10px] uppercase tracking-widest text-shell-muted">
                   <span>{new Date(capture.createdAt).toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })}</span>
                   {capture.simulated && <span className="text-amber-500">simulated</span>}
                 </div>
@@ -304,7 +304,7 @@ export default function VoiceHub({ initialCaptures, digest }: { initialCaptures:
                       {active.taskSuggestions.map((task) => (
                         <div key={task._id} className="flex items-center justify-between border-b border-shell-border/40 py-1 text-xs text-shell-text">
                           <span>{task.title}</span>
-                          <span className="text-[9px] uppercase text-shell-muted">{task.priority}</span>
+                          <span className="text-[10px] uppercase text-shell-muted">{task.priority}</span>
                         </div>
                       ))}
                     </div>
@@ -343,5 +343,5 @@ function ActionButton({ icon, label, onClick, busy }: { icon: React.ReactNode; l
 }
 
 function Empty({ text }: { text: string }) {
-  return <p className="py-4 text-center text-[11px] uppercase tracking-widest text-shell-muted/60">{text}</p>;
+  return <p className="py-4 text-center text-[11px] uppercase tracking-widest text-shell-muted">{text}</p>;
 }
