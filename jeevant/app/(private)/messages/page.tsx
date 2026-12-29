@@ -29,23 +29,23 @@ export default async function MessagesPage() {
           <h2 className="text-[10px] font-bold uppercase tracking-[0.25em] text-shell-muted">Outbound log</h2>
           <div className="mt-4 flex max-h-[60vh] flex-col gap-2 overflow-y-auto custom-scrollbar">
             {messages.length === 0 && (
-              <p className="py-6 text-center text-[11px] uppercase tracking-widest text-shell-muted/60">
+              <p className="py-6 text-center text-[11px] uppercase tracking-widest text-shell-muted">
                 Nothing sent yet.
               </p>
             )}
             {messages.map((message: any) => (
               <div key={message._id} className="border-b border-white/5 pb-2">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className={`border px-2 py-0.5 text-[9px] font-bold uppercase tracking-widest ${CHANNEL_STYLE[message.channel] || ""}`}>
+                  <span className={`border px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest ${CHANNEL_STYLE[message.channel] || ""}`}>
                     {message.channel}
                   </span>
                   <span className="text-xs text-shell-text">{message.to}</span>
-                  <span className={`ml-auto text-[9px] uppercase tracking-widest ${message.status === "sent" ? "text-emerald-400" : "text-rose-400"}`}>
+                  <span className={`ml-auto text-[10px] uppercase tracking-widest ${message.status === "sent" ? "text-emerald-400" : "text-rose-400"}`}>
                     {message.status} · {message.mode}
                   </span>
                 </div>
                 {message.body && <p className="mt-1 line-clamp-2 text-[11px] text-shell-muted">{message.body}</p>}
-                <p className="mt-1 text-[9px] uppercase tracking-widest text-shell-muted/60">
+                <p className="mt-1 text-[10px] uppercase tracking-widest text-shell-muted">
                   {new Date(message.createdAt).toLocaleString()} · {message.provider}
                 </p>
               </div>
