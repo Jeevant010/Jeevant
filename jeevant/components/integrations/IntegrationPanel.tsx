@@ -123,7 +123,7 @@ export default function IntegrationPanel({ statuses, settings }: { statuses: Sta
                 placeholder={field.placeholder}
                 className="border border-shell-border bg-black px-3 py-2 text-sm text-shell-text outline-none focus:border-[color:var(--accent)]"
               />
-              <span className="text-[10px] text-shell-muted/70">{field.help}</span>
+              <span className="text-[10px] text-shell-muted">{field.help}</span>
             </label>
           ))}
           <div className="md:col-span-2">
@@ -134,7 +134,7 @@ export default function IntegrationPanel({ statuses, settings }: { statuses: Sta
             >
               {busy === "save" ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Save className="h-3.5 w-3.5" />} Save configuration
             </button>
-            <p className="mt-2 text-[10px] text-shell-muted/70">
+            <p className="mt-2 text-[10px] text-shell-muted">
               API keys (Groq, Gemini, Google OAuth) stay in <code className="text-[color:var(--accent)]">.env.local</code> — never in the database.
             </p>
           </div>
