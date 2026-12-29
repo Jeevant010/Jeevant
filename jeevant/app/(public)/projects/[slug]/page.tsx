@@ -33,13 +33,13 @@ export default async function ProjectDossier({ params }: { params: Promise<{ slu
       <div className="relative mx-auto max-w-[1100px] px-5 pb-24 pt-16 sm:px-8 sm:pt-24">
         <Link
           href="/projects"
-          className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.22em] text-[var(--muted)] transition hover:text-[var(--paper)]"
+          className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-[var(--muted)] transition hover:text-[var(--paper)]"
         >
           <ArrowLeft className="h-4 w-4" /> Back to the record
         </Link>
 
         <header className="mt-12 border-b border-[var(--line)] pb-12">
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[10px] uppercase tracking-[0.24em] text-[var(--muted)]">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] uppercase tracking-[0.24em] text-[var(--muted)]">
             <span className="text-[var(--signal)]">{project.lane}</span>
             <span className="h-3 w-px bg-[var(--line)]" />
             <span>{project.status}</span>
@@ -83,28 +83,28 @@ export default async function ProjectDossier({ params }: { params: Promise<{ slu
           </article>
 
           <aside className="h-fit border border-[var(--line)] p-5">
-            <p className="text-[9px] uppercase tracking-[0.26em] text-[var(--muted)]">Record</p>
+            <p className="text-[11px] uppercase tracking-[0.26em] text-[var(--muted)]">Record</p>
             <dl className="mt-4 space-y-4 text-sm">
               <div>
-                <dt className="text-[9px] uppercase tracking-[0.18em] text-[var(--muted)]">Status</dt>
+                <dt className="text-[11px] uppercase tracking-[0.18em] text-[var(--muted)]">Status</dt>
                 <dd className="mt-1 text-[var(--paper)]">{project.status}</dd>
               </div>
               <div>
-                <dt className="text-[9px] uppercase tracking-[0.18em] text-[var(--muted)]">Started</dt>
+                <dt className="text-[11px] uppercase tracking-[0.18em] text-[var(--muted)]">Started</dt>
                 <dd className="mt-1 text-[var(--paper)]">{project.start ? formatWhen(project.start) : "Not recorded"}</dd>
               </div>
               <div>
-                <dt className="text-[9px] uppercase tracking-[0.18em] text-[var(--muted)]">Language</dt>
+                <dt className="text-[11px] uppercase tracking-[0.18em] text-[var(--muted)]">Language</dt>
                 <dd className="mt-1 text-[var(--paper)]">{project.language}</dd>
               </div>
             </dl>
 
             {project.stack.length > 0 && (
               <>
-                <p className="mt-6 text-[9px] uppercase tracking-[0.26em] text-[var(--muted)]">Built with</p>
+                <p className="mt-6 text-[11px] uppercase tracking-[0.26em] text-[var(--muted)]">Built with</p>
                 <ul className="mt-3 flex flex-wrap gap-x-3 gap-y-1">
                   {project.stack.map((tech) => (
-                    <li key={tech} className="text-[10px] uppercase tracking-[0.14em] text-[var(--muted)]">
+                    <li key={tech} className="text-[11px] uppercase tracking-[0.14em] text-[var(--muted)]">
                       {tech}
                     </li>
                   ))}
@@ -116,13 +116,13 @@ export default async function ProjectDossier({ params }: { params: Promise<{ slu
 
         <nav className="mt-20 grid gap-4 border-t border-[var(--line)] pt-8 sm:grid-cols-2">
           <Link href={`/projects/${encodeURIComponent(prev.slug)}`} className="group border border-[var(--line)] p-5 transition hover:border-[var(--signal)]">
-            <p className="text-[9px] uppercase tracking-[0.24em] text-[var(--muted)]">Previous</p>
+            <p className="text-[11px] uppercase tracking-[0.24em] text-[var(--muted)]">Previous</p>
             <p className="mt-2 font-serif text-2xl leading-tight tracking-[-0.03em] transition group-hover:text-[var(--signal)]">
               {prev.title}
             </p>
           </Link>
           <Link href={`/projects/${encodeURIComponent(next.slug)}`} className="group border border-[var(--line)] p-5 text-right transition hover:border-[var(--signal)]">
-            <p className="text-[9px] uppercase tracking-[0.24em] text-[var(--muted)]">Next</p>
+            <p className="text-[11px] uppercase tracking-[0.24em] text-[var(--muted)]">Next</p>
             <p className="mt-2 font-serif text-2xl leading-tight tracking-[-0.03em] transition group-hover:text-[var(--signal)]">
               {next.title}
             </p>
