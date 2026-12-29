@@ -53,14 +53,14 @@ export default async function Dashboard() {
     >
       <div className="space-y-8 sm:space-y-12">
         {/* Metrics / Case Files */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
           {[
             { label: "Active Directives", val: activeCases, icon: Target },
             { label: "Open Threads", val: pendingTasks.length, icon: Clock },
             { label: "Evidence Files", val: evidenceCount, icon: FileText },
             { label: "System Status", val: "NOMINAL", icon: Activity },
           ].map((stat, i) => (
-            <div key={i} className="cut-corners bg-[#0a0a0f]/80 backdrop-blur-xl border border-shell-border p-6 relative group overflow-hidden transition-all hover:border-[color:var(--accent)] hover:shadow-[0_0_30px_rgba(245,158,11,0.15)]">
+            <div key={i} className="cut-corners bg-[#0a0a0f]/80 backdrop-blur-xl border border-shell-border p-4 sm:p-6 relative group overflow-hidden transition-all hover:border-[color:var(--accent)] hover:shadow-[0_0_30px_rgba(245,158,11,0.15)]">
               <div className="absolute top-0 right-0 p-2 opacity-5 group-hover:opacity-10 transition-opacity">
                 <stat.icon className="w-24 h-24 text-[color:var(--accent)] transform translate-x-4 -translate-y-4 group-hover:scale-110 transition-transform duration-500" />
               </div>
@@ -68,7 +68,7 @@ export default async function Dashboard() {
                 <stat.icon className="w-4 h-4 text-[color:var(--accent)]" />
                 <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-shell-muted group-hover:text-[color:var(--accent)] transition-colors">{stat.label}</span>
               </div>
-              <div className="text-3xl sm:text-4xl font-black text-shell-text tracking-tighter relative z-10 drop-shadow-md">{stat.val}</div>
+              <div className="text-2xl sm:text-4xl font-black text-shell-text tracking-tighter relative z-10 drop-shadow-md">{stat.val}</div>
             </div>
           ))}
         </div>
@@ -117,7 +117,7 @@ export default async function Dashboard() {
                     <Link key={note._id} href="/brain" className="block p-3 sm:p-4 bg-black/40 border border-shell-border hover:border-blue-500/50 transition group/note">
                       <div className="flex justify-between items-start gap-4">
                         <span className="text-xs sm:text-sm font-bold text-shell-text group-hover/note:text-blue-400 transition-colors line-clamp-1">{note.title}</span>
-                        <span className="text-[9px] text-shell-muted shrink-0 uppercase tracking-wider font-sans">{new Date(note.updatedAt).toLocaleDateString()}</span>
+                        <span className="text-[10px] text-shell-muted shrink-0 uppercase tracking-wider font-sans">{new Date(note.updatedAt).toLocaleDateString()}</span>
                       </div>
                     </Link>
                   ))}
@@ -130,15 +130,15 @@ export default async function Dashboard() {
                 <h4 className="text-[10px] font-bold text-shell-muted uppercase tracking-[0.3em] border-b border-shell-border pb-2 flex items-center gap-2"><Briefcase className="w-3 h-3"/> Live Projects</h4>
                 <div className="grid grid-cols-1 gap-3">
                   <div className="bg-black/40 border border-shell-border p-3 flex justify-between items-center">
-                    <span className="text-[9px] text-shell-muted uppercase tracking-widest">Active Live</span>
+                    <span className="text-[10px] text-shell-muted uppercase tracking-widest">Active Live</span>
                     <span className="text-sm font-bold text-emerald-400">{liveProjects.length}</span>
                   </div>
                   <div className="bg-black/40 border border-shell-border p-3 flex justify-between items-center">
-                    <span className="text-[9px] text-shell-muted uppercase tracking-widest">Est. Budget</span>
+                    <span className="text-[10px] text-shell-muted uppercase tracking-widest">Est. Budget</span>
                     <span className="text-sm font-bold text-amber-400">${liveProjectsBudget.toLocaleString()}</span>
                   </div>
                   <div className="bg-black/40 border border-shell-border p-3 flex justify-between items-center">
-                    <span className="text-[9px] text-shell-muted uppercase tracking-widest">Avg. Rating</span>
+                    <span className="text-[10px] text-shell-muted uppercase tracking-widest">Avg. Rating</span>
                     <span className="text-sm font-bold text-sky-400">{averageRating}/10</span>
                   </div>
                 </div>
@@ -149,19 +149,19 @@ export default async function Dashboard() {
                 <h4 className="text-[10px] font-bold text-shell-muted uppercase tracking-[0.3em] border-b border-shell-border pb-2 flex items-center gap-2"><BarChart className="w-3 h-3"/> Global Analytics</h4>
                 <div className="grid grid-cols-2 gap-3">
                   <div className="bg-black/40 border border-shell-border p-3 flex flex-col justify-center items-center">
-                    <div className="text-[9px] text-shell-muted uppercase tracking-widest mb-1 flex items-center gap-1"><Mic className="w-3 h-3"/> Voice Captures</div>
+                    <div className="text-[10px] text-shell-muted uppercase tracking-widest mb-1 flex items-center gap-1"><Mic className="w-3 h-3"/> Voice Captures</div>
                     <div className="text-xl font-bold text-blue-400">{ops.voiceCaptures}</div>
                   </div>
                   <div className="bg-black/40 border border-shell-border p-3 flex flex-col justify-center items-center">
-                    <div className="text-[9px] text-shell-muted uppercase tracking-widest mb-1 flex items-center gap-1"><Inbox className="w-3 h-3"/> Unread Inbox</div>
+                    <div className="text-[10px] text-shell-muted uppercase tracking-widest mb-1 flex items-center gap-1"><Inbox className="w-3 h-3"/> Unread Inbox</div>
                     <div className="text-xl font-bold text-emerald-400">{ops.unreadMessages}</div>
                   </div>
                   <div className="bg-black/40 border border-shell-border p-3 flex flex-col justify-center items-center">
-                    <div className="text-[9px] text-shell-muted uppercase tracking-widest mb-1 text-center">Tech Skills</div>
+                    <div className="text-[10px] text-shell-muted uppercase tracking-widest mb-1 text-center">Tech Skills</div>
                     <div className="text-xl font-bold text-shell-text">{totalSkills}</div>
                   </div>
                   <div className="bg-black/40 border border-shell-border p-3 flex flex-col justify-center items-center">
-                    <div className="text-[9px] text-shell-muted uppercase tracking-widest mb-1 text-center">Completion Rate</div>
+                    <div className="text-[10px] text-shell-muted uppercase tracking-widest mb-1 text-center">Completion Rate</div>
                     <div className="text-xl font-bold text-amber-500">{taskCompletionRate}%</div>
                   </div>
                 </div>
@@ -194,13 +194,13 @@ function DashboardLink({ href, title, sub, icon, isSpecial }: any) {
     <Link href={href} className={`cut-corners p-4 sm:p-5 border ${isSpecial ? 'border-amber-500/50 bg-amber-500/10' : 'border-shell-border bg-black/60'} hover:border-[color:var(--accent)] hover:shadow-[0_0_20px_rgba(245,158,11,0.2)] transition-all group flex flex-col justify-between h-32 sm:h-36 backdrop-blur-sm`}>
       <div className="flex justify-between items-start text-shell-muted group-hover:text-[color:var(--accent)] transition-colors">
         {icon} 
-        {isSpecial && <span className="text-[9px] font-bold bg-amber-500 text-black px-1.5 py-0.5 rounded tracking-widest shadow-[0_0_10px_rgba(245,158,11,0.5)]">ROOT</span>}
+        {isSpecial && <span className="text-[10px] font-bold bg-amber-500 text-black px-1.5 py-0.5 rounded tracking-widest shadow-[0_0_10px_rgba(245,158,11,0.5)]">ROOT</span>}
       </div>
       <div>
         <div className={`font-black uppercase tracking-widest mt-4 text-xs sm:text-sm ${isSpecial ? 'text-amber-500' : 'text-shell-text'}`}>
           {title}
         </div>
-        <div className="text-[9px] sm:text-[10px] uppercase text-shell-muted mt-1 tracking-[0.2em]">
+        <div className="text-[10px] sm:text-[10px] uppercase text-shell-muted mt-1 tracking-[0.2em]">
           {sub}
         </div>
       </div>
