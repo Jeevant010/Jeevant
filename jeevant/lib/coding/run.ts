@@ -106,11 +106,11 @@ async function readFiles(workDir: string, files: string[]): Promise<FileContent[
   let total = 0;
   for (const relative of files) {
     const full = safeRelative(workDir, relative);
-    if (!full || !existsSync(full)) continue;
-    const stat = await fs.stat(full);
+    if (!full || !existsSync(/*turbopackIgnore: true*/ full)) continue;
+    const stat = await fs.stat(/*turbopackIgnore: true*/ full);
     if (!stat.isFile() || stat.size > MAX_FILE_BYTES) continue;
     if (total + stat.size > MAX_FILE_BYTES * MAX_FILES) break;
-    const content = await fs.readFile(full, "utf8");
+    const content = await fs.readFile(/*turbopackIgnore: true*/ full, "utf8");
     output.push({ path: relative.replace(/\\/g, "/"), content });
     total += stat.size;
   }
