@@ -28,7 +28,7 @@ export default function MobileDock() {
             <Link
               key={item.href}
               href={item.href}
-              className={`flex flex-col items-center gap-1 py-2.5 text-[9px] font-bold uppercase tracking-widest transition-colors ${
+              className={`flex flex-col items-center gap-1 py-2.5 text-[10px] font-bold uppercase tracking-widest transition-colors ${
                 active ? "text-[#c8b48a]" : "text-shell-muted"
               }`}
             >
