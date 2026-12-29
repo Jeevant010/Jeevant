@@ -40,11 +40,11 @@ export default function LibraryPage() {
               <span className="font-serif text-2xl text-[var(--signal)]">{String(index + 1).padStart(2, "0")}</span>
               <div>
                 <p className="text-base leading-7 text-[var(--paper)]">{title}</p>
-                <p className="mt-1 text-[10px] uppercase tracking-[0.18em] text-[var(--muted)]">
+                <p className="mt-1 text-[11px] uppercase tracking-[0.18em] text-[var(--muted)]">
                   Reading · selected shelf
                 </p>
               </div>
-              <span className="text-[9px] uppercase tracking-[0.2em] text-[var(--muted)]">shelf</span>
+              <span className="text-[11px] uppercase tracking-[0.2em] text-[var(--muted)]">shelf</span>
             </li>
           ))}
         </ol>
