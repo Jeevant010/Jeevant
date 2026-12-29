@@ -25,7 +25,7 @@ export default function TemplateList({ templates }: { templates: any[] }) {
 
   if (!templates.length) {
     return (
-      <div className="panel-cyber p-8 text-center text-[11px] uppercase tracking-widest text-shell-muted/60">
+      <div className="panel-cyber p-8 text-center text-[11px] uppercase tracking-widest text-shell-muted">
         No templates yet.
       </div>
     );
@@ -38,10 +38,10 @@ export default function TemplateList({ templates }: { templates: any[] }) {
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="border border-white/10 px-2 py-0.5 text-[9px] font-bold uppercase tracking-widest text-shell-muted">
+                <span className="border border-white/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest text-shell-muted">
                   {template.kind}
                 </span>
-                <span className="text-[9px] uppercase tracking-widest text-shell-muted/60">used {template.usageCount}×</span>
+                <span className="text-[10px] uppercase tracking-widest text-shell-muted">used {template.usageCount}×</span>
               </div>
               <h3 className="mt-2 text-sm font-bold text-shell-text">{template.name}</h3>
               <pre className="mt-2 max-h-40 overflow-y-auto whitespace-pre-wrap border border-white/5 bg-black/40 p-3 text-[11px] leading-5 text-shell-muted custom-scrollbar">
