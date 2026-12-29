@@ -59,18 +59,18 @@ export default function ContactForm({
                 href={channel.href}
                 target={channel.href.startsWith("http") ? "_blank" : undefined}
                 rel={channel.href.startsWith("http") ? "noreferrer" : undefined}
-                className="group flex items-center justify-between border-t border-[var(--line)] py-4"
+                className="group flex items-center justify-between gap-4 border-t border-[var(--line)] py-4"
               >
-                <span className="text-[9px] uppercase tracking-[0.24em] text-[var(--muted)]">{channel.label}</span>
-                <span className="flex items-center gap-2 text-sm text-[var(--paper)] transition group-hover:text-[var(--signal)]">
+                <span className="text-[11px] uppercase tracking-[0.24em] text-[var(--muted)]">{channel.label}</span>
+                <span className="flex min-w-0 items-center gap-2 break-all text-right text-sm text-[var(--paper)] transition group-hover:text-[var(--signal)]">
                   {channel.value}
-                  <ArrowUpRight className="h-4 w-4" />
+                  <ArrowUpRight className="h-4 w-4 shrink-0" />
                 </span>
               </a>
             ))}
           </div>
 
-          <div className="mt-8 flex items-center gap-3 text-[10px] uppercase tracking-[0.2em] text-[var(--muted)]">
+          <div className="mt-8 flex items-center gap-3 text-[11px] uppercase tracking-[0.2em] text-[var(--muted)]">
             <span className="live-dot" />
             {availability}
           </div>
@@ -90,7 +90,7 @@ export default function ContactForm({
               <button
                 type="button"
                 onClick={() => setStatus("idle")}
-                className="mt-7 text-[10px] uppercase tracking-[0.22em] text-[var(--signal)] underline underline-offset-4"
+                className="mt-7 text-[11px] uppercase tracking-[0.22em] text-[var(--signal)] underline underline-offset-4"
               >
                 Send another
               </button>
@@ -98,7 +98,7 @@ export default function ContactForm({
           ) : (
             <form onSubmit={onSubmit} className="space-y-6">
               <div>
-                <label htmlFor="senderName" className="text-[9px] uppercase tracking-[0.24em] text-[var(--muted)]">
+                <label htmlFor="senderName" className="text-[11px] uppercase tracking-[0.24em] text-[var(--muted)]">
                   Your name
                 </label>
                 <input
@@ -107,12 +107,12 @@ export default function ContactForm({
                   required
                   autoComplete="name"
                   placeholder="Who is writing?"
-                  className="mt-2 w-full border-b border-[var(--line)] bg-transparent py-3 text-sm text-[var(--paper)] outline-none transition placeholder:text-[var(--muted)]/50 focus:border-[var(--signal)]"
+                  className="mt-2 w-full border-b border-[var(--line)] bg-transparent py-3 text-base text-[var(--paper)] outline-none transition placeholder:text-[var(--muted)]/80 focus:border-[var(--signal)]"
                 />
               </div>
 
               <div>
-                <label htmlFor="senderContact" className="text-[9px] uppercase tracking-[0.24em] text-[var(--muted)]">
+                <label htmlFor="senderContact" className="text-[11px] uppercase tracking-[0.24em] text-[var(--muted)]">
                   Email or phone
                 </label>
                 <input
@@ -121,12 +121,12 @@ export default function ContactForm({
                   required
                   autoComplete="email"
                   placeholder="you@example.com"
-                  className="mt-2 w-full border-b border-[var(--line)] bg-transparent py-3 text-sm text-[var(--paper)] outline-none transition placeholder:text-[var(--muted)]/50 focus:border-[var(--signal)]"
+                  className="mt-2 w-full border-b border-[var(--line)] bg-transparent py-3 text-base text-[var(--paper)] outline-none transition placeholder:text-[var(--muted)]/80 focus:border-[var(--signal)]"
                 />
               </div>
 
               <div>
-                <label htmlFor="content" className="text-[9px] uppercase tracking-[0.24em] text-[var(--muted)]">
+                <label htmlFor="content" className="text-[11px] uppercase tracking-[0.24em] text-[var(--muted)]">
                   The message
                 </label>
                 <textarea
@@ -135,12 +135,12 @@ export default function ContactForm({
                   required
                   rows={7}
                   placeholder="What are we making, fixing, or figuring out?"
-                  className="mt-2 w-full resize-none border-b border-[var(--line)] bg-transparent py-3 text-sm leading-7 text-[var(--paper)] outline-none transition placeholder:text-[var(--muted)]/50 focus:border-[var(--signal)]"
+                  className="mt-2 w-full resize-none border-b border-[var(--line)] bg-transparent py-3 text-base leading-7 text-[var(--paper)] outline-none transition placeholder:text-[var(--muted)]/80 focus:border-[var(--signal)]"
                 />
               </div>
 
               <fieldset>
-                <legend className="text-[9px] uppercase tracking-[0.24em] text-[var(--muted)]">Priority</legend>
+                <legend className="text-[11px] uppercase tracking-[0.24em] text-[var(--muted)]">Priority</legend>
                 <div className="mt-3 flex gap-2">
                   {[
                     { value: "low", label: "Normal" },
@@ -148,7 +148,7 @@ export default function ContactForm({
                   ].map((option, index) => (
                     <label
                       key={option.value}
-                      className="flex cursor-pointer items-center gap-2 border border-[var(--line)] px-3 py-2 text-[10px] uppercase tracking-[0.16em] text-[var(--muted)] transition has-[:checked]:border-[var(--signal)] has-[:checked]:text-[var(--signal)]"
+                      className="flex cursor-pointer items-center gap-2 border border-[var(--line)] px-4 py-3 text-[11px] uppercase tracking-[0.16em] text-[var(--muted)] transition has-[:checked]:border-[var(--signal)] has-[:checked]:text-[var(--signal)]"
                     >
                       <input
                         type="radio"
