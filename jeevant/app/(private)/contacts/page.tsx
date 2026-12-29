@@ -34,7 +34,7 @@ export default async function ContactsPage() {
 
         <section className="space-y-3">
           {contacts.length === 0 && (
-            <div className="panel-cyber p-8 text-center text-[11px] uppercase tracking-widest text-shell-muted/60">
+            <div className="panel-cyber p-8 text-center text-[11px] uppercase tracking-widest text-shell-muted">
               No contacts yet.
             </div>
           )}
