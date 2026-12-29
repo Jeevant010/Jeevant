@@ -112,9 +112,9 @@ export function SortableSnippetCard({ item }: { item: any }) {
          </pre>
          
          <div className="flex flex-wrap gap-1 mt-2 relative z-10">
-           {item.complexity && <span className="text-[8px] uppercase tracking-widest bg-[#221e1a] border border-[#403530] text-[#8a7560] px-1">{item.complexity}</span>}
-           {item.estimatedTimeSaved && <span className="text-[8px] uppercase tracking-widest bg-green-900/30 border border-green-900/50 text-green-400 px-1">-{item.estimatedTimeSaved}m saved</span>}
-           {item.rating && <span className="text-[8px] uppercase tracking-widest bg-yellow-900/30 border border-yellow-900/50 text-yellow-500 px-1">★ {item.rating}</span>}
+           {item.complexity && <span className="text-[10px] uppercase tracking-widest bg-[#221e1a] border border-[#403530] text-[#8a7560] px-1">{item.complexity}</span>}
+           {item.estimatedTimeSaved && <span className="text-[10px] uppercase tracking-widest bg-green-900/30 border border-green-900/50 text-green-400 px-1">-{item.estimatedTimeSaved}m saved</span>}
+           {item.rating && <span className="text-[10px] uppercase tracking-widest bg-yellow-900/30 border border-yellow-900/50 text-yellow-500 px-1">★ {item.rating}</span>}
          </div>
       </div>
 
@@ -124,19 +124,19 @@ export function SortableSnippetCard({ item }: { item: any }) {
           <p className="text-[10px] text-[#8a7560] mb-1">{item.description}</p>
         )}
         
-        <div className="grid grid-cols-2 gap-2 text-[9px] font-mono text-[#8a7560]">
+        <div className="grid grid-cols-2 gap-2 text-[10px] font-mono text-[#8a7560]">
           {item.category && <div><span className="font-bold text-[#e0d0c0]">CAT:</span> {item.category}</div>}
           {item.author && <div><span className="font-bold text-[#e0d0c0]">AUTHOR:</span> {item.author}</div>}
         </div>
         
         {item.sourceUrl && (
-          <div className="text-[9px] font-mono text-[#8a7560] truncate">
+          <div className="text-[10px] font-mono text-[#8a7560] truncate">
             <span className="font-bold text-[#e0d0c0]">SRC:</span> <a href={item.sourceUrl} target="_blank" rel="noopener" className="hover:text-[#e0d0c0] underline">{item.sourceUrl}</a>
           </div>
         )}
         
         {item.dependencies?.length > 0 && (
-          <div className="text-[9px] font-mono text-[#8a7560]">
+          <div className="text-[10px] font-mono text-[#8a7560]">
             <span className="font-bold text-[#e0d0c0]">DEPS:</span> {item.dependencies.join(", ")}
           </div>
         )}
@@ -144,7 +144,7 @@ export function SortableSnippetCard({ item }: { item: any }) {
         {item.tags?.length > 0 && (
           <div className="flex flex-wrap gap-1 mt-auto pt-2">
             {item.tags.map((tag: string, i: number) => (
-              <span key={i} className="text-[9px] uppercase tracking-widest bg-[#302822] text-[#8a7560] px-1">#{tag}</span>
+              <span key={i} className="text-[10px] uppercase tracking-widest bg-[#302822] text-[#8a7560] px-1">#{tag}</span>
             ))}
           </div>
         )}
