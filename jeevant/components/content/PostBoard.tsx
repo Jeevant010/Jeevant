@@ -73,7 +73,7 @@ export default function PostBoard({ posts }: { posts: Post[] }) {
       )}
 
       {posts.length === 0 && (
-        <div className="cut-corners border border-shell-border bg-[#0a0a0f]/60 p-10 text-center text-[11px] uppercase tracking-widest text-shell-muted/60">
+        <div className="cut-corners border border-shell-border bg-[#0a0a0f]/60 p-10 text-center text-[11px] uppercase tracking-widest text-shell-muted">
           No posts yet. Write one above, or promote a voice draft here.
         </div>
       )}
@@ -83,12 +83,12 @@ export default function PostBoard({ posts }: { posts: Post[] }) {
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <span className={`border px-2 py-0.5 text-[9px] font-bold uppercase tracking-widest ${STATUS_STYLE[post.status] || STATUS_STYLE.draft}`}>
+                <span className={`border px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest ${STATUS_STYLE[post.status] || STATUS_STYLE.draft}`}>
                   {post.status}
                 </span>
-                <span className="text-[9px] uppercase tracking-widest text-shell-muted">{post.source}</span>
+                <span className="text-[10px] uppercase tracking-widest text-shell-muted">{post.source}</span>
                 {post.scheduledAt && (
-                  <span className="flex items-center gap-1 text-[9px] uppercase tracking-widest text-amber-500">
+                  <span className="flex items-center gap-1 text-[10px] uppercase tracking-widest text-amber-500">
                     <Clock className="h-3 w-3" /> {new Date(post.scheduledAt).toLocaleString()}
                   </span>
                 )}
@@ -110,7 +110,7 @@ export default function PostBoard({ posts }: { posts: Post[] }) {
             {post.channels.map((channel) => (
               <span
                 key={channel}
-                className={`border px-2 py-1 text-[9px] font-bold uppercase tracking-widest ${
+                className={`border px-2 py-1 text-[10px] font-bold uppercase tracking-widest ${
                   CHANNEL_ACCENT[ACCENT_BY_CHANNEL[channel] || "violet"]
                 }`}
               >
@@ -124,14 +124,14 @@ export default function PostBoard({ posts }: { posts: Post[] }) {
 
           {post.dispatch?.length > 0 && (
             <div className="mt-4 border-t border-shell-border pt-3">
-              <div className="mb-2 text-[9px] uppercase tracking-widest text-shell-muted">Dispatch log</div>
+              <div className="mb-2 text-[10px] uppercase tracking-widest text-shell-muted">Dispatch log</div>
               <div className="flex flex-col gap-1">
                 {post.dispatch.slice().reverse().map((entry) => (
                   <div key={entry._id} className="flex flex-wrap items-center gap-2 text-[10px]">
                     <span className={entry.ok ? "text-emerald-400" : "text-rose-400"}>{entry.ok ? "✓" : "✗"}</span>
                     <span className="font-bold uppercase tracking-widest text-shell-text">{entry.channel}</span>
                     <span className="text-shell-muted">{entry.mode}</span>
-                    {entry.detail && <span className="text-shell-muted/70">{entry.detail}</span>}
+                    {entry.detail && <span className="text-shell-muted">{entry.detail}</span>}
                     {entry.url && (
                       <a href={entry.url} target="_blank" rel="noreferrer" className="flex items-center gap-1 text-[color:var(--accent)] hover:underline">
                         open <ExternalLink className="h-3 w-3" />
