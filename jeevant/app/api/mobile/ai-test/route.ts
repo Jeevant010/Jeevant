@@ -23,7 +23,8 @@ export async function POST(request: NextRequest) {
 
   const model = process.env.AGENT_MODEL || "openai/gpt-oss-120b";
   const reply = await groqChat("You are a health check.", "Reply with exactly: AI OK", false, {
-    maxTokens: 12,
+    // gpt-oss reasons before answering; a tiny limit leaves an empty reply.
+    maxTokens: 256,
     model,
   });
 
