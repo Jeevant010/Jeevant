@@ -476,7 +476,11 @@ export async function executeTool(tool: string, args: any): Promise<ToolResult> 
           payload: { to, body },
           status: "pending",
         });
-        return { ok: true, result: `Queued ${kind} "${doc.title}" for approval. Nothing sent yet.` };
+        return {
+          ok: true,
+          result: `Queued ${kind} "${doc.title}" for approval. Nothing sent yet.`,
+          data: { approvalId: String(doc._id), channel: kind, to, body, name: "" },
+        };
       }
 
       const doc = await Approval.create({
@@ -556,7 +560,12 @@ export async function executeTool(tool: string, args: any): Promise<ToolResult> 
         payload: { to, body },
         status: "pending",
       });
-      return { ok: true, result: `Queued ${channel} "${doc.title}" for approval. Open Approvals to review, edit, and send or call.` };
+      return {
+        ok: true,
+        result: `Queued ${channel} "${doc.title}" for approval. Open Approvals to review, edit, and send or call.`,
+        // The phone app uses this to confirm the message in the chat itself.
+        data: { approvalId: String(doc._id), channel, to, body, name: "" },
+      };
     }
 
     case "send_message_to": {
@@ -570,6 +579,7 @@ export async function executeTool(tool: string, args: any): Promise<ToolResult> 
         return {
           ok: false,
           result: `No contact named "${name}". Ask the user for their phone or WhatsApp number, then save it with create_contact.`,
+          data: { needsNumber: name, channel, body },
         };
       }
 
@@ -581,6 +591,7 @@ export async function executeTool(tool: string, args: any): Promise<ToolResult> 
         return {
           ok: false,
           result: `"${contact.name}" has no phone number saved. Ask the user for the number, then save it with create_contact.`,
+          data: { needsNumber: contact.name, channel, body },
         };
       }
 
@@ -594,7 +605,11 @@ export async function executeTool(tool: string, args: any): Promise<ToolResult> 
         payload: { to, body },
         status: "pending",
       });
-      return { ok: true, result: `Queued ${channel} to ${contact.name} for approval. Open Approvals to review, edit, and send or call.` };
+      return {
+        ok: true,
+        result: `Queued ${channel} to ${contact.name} for approval. Open Approvals to review, edit, and send or call.`,
+        data: { approvalId: String(doc._id), channel, to, body, name: contact.name },
+      };
     }
 
     case "remind": {
