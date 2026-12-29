@@ -139,7 +139,7 @@ export default function AgentConsole() {
         <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.25em] text-emerald-400">
           <Bot className="h-4 w-4" /> Operator agent
         </div>
-        <span className="text-[9px] uppercase tracking-widest text-shell-muted">
+        <span className="text-[10px] uppercase tracking-widest text-shell-muted">
           tools write directly to MongoDB
         </span>
       </div>
