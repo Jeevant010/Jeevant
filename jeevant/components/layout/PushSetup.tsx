@@ -153,7 +153,7 @@ export default function PushSetup() {
           {active ? <Bell className="h-4 w-4 text-emerald-400" /> : <BellOff className="h-4 w-4" />}
           Lock-screen reminders
           <span className={`ml-2 h-1.5 w-1.5 rounded-full ${active ? "bg-emerald-400" : "bg-amber-400"}`} />
-          <span className="text-[9px] normal-case tracking-[0.1em] text-shell-muted/70">{label[status]}</span>
+          <span className="text-[10px] normal-case tracking-[0.1em] text-shell-muted">{label[status]}</span>
         </div>
 
         <div className="flex flex-wrap gap-2">
@@ -163,7 +163,7 @@ export default function PushSetup() {
                 type="button"
                 onClick={() => void sendTest()}
                 disabled={busy}
-                className="inline-flex items-center gap-2 border border-[color:var(--shell-accent)]/50 px-3 py-2 text-[9px] font-bold uppercase tracking-[0.16em] text-[color:var(--shell-accent)] disabled:opacity-40"
+                className="inline-flex items-center gap-2 border border-[color:var(--shell-accent)]/50 px-3 py-2 text-[10px] font-bold uppercase tracking-[0.16em] text-[color:var(--shell-accent)] disabled:opacity-40"
               >
                 {busy ? <Loader2 className="h-3 w-3 animate-spin" /> : <Send className="h-3 w-3" />}
                 Send test
@@ -172,7 +172,7 @@ export default function PushSetup() {
                 type="button"
                 onClick={() => void unsubscribe()}
                 disabled={busy}
-                className="inline-flex items-center gap-2 border border-white/10 px-3 py-2 text-[9px] font-bold uppercase tracking-[0.16em] text-shell-muted disabled:opacity-40"
+                className="inline-flex items-center gap-2 border border-white/10 px-3 py-2 text-[10px] font-bold uppercase tracking-[0.16em] text-shell-muted disabled:opacity-40"
               >
                 <BellOff className="h-3 w-3" /> Disable
               </button>
@@ -182,7 +182,7 @@ export default function PushSetup() {
               type="button"
               onClick={() => void subscribe()}
               disabled={busy || status === "unsupported" || status === "unconfigured"}
-              className="inline-flex items-center gap-2 border border-[color:var(--shell-accent)]/50 bg-[color:var(--shell-accent)]/10 px-3 py-2 text-[9px] font-bold uppercase tracking-[0.16em] text-[color:var(--shell-accent)] disabled:opacity-40"
+              className="inline-flex items-center gap-2 border border-[color:var(--shell-accent)]/50 bg-[color:var(--shell-accent)]/10 px-3 py-2 text-[10px] font-bold uppercase tracking-[0.16em] text-[color:var(--shell-accent)] disabled:opacity-40"
             >
               {busy ? <Loader2 className="h-3 w-3 animate-spin" /> : <Bell className="h-3 w-3" />}
               Enable push
@@ -193,7 +193,7 @@ export default function PushSetup() {
 
       {message ? <p className="mt-3 text-[10px] leading-4 text-shell-muted">{message}</p> : null}
 
-      <p className="mt-3 border-t border-white/5 pt-3 text-[9px] uppercase leading-5 tracking-[0.12em] text-shell-muted/60">
+      <p className="mt-3 border-t border-white/5 pt-3 text-[10px] uppercase leading-5 tracking-[0.12em] text-shell-muted">
         HTTPS is required. On iPhone, add the app to the Home Screen first (iOS 16.4+). The cron at
         /api/cron/reminders sends due reminders; without it, push only fires from tests.
       </p>

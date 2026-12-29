@@ -38,13 +38,13 @@ function SortableTaskItem({ task }: { task: any }) {
           <input type="hidden" name="id" value={task._id} />
           
           <div>
-            <label className="text-xs font-bold uppercase tracking-widest text-slate-500">Objective Title</label>
+            <label className="text-xs font-bold uppercase tracking-widest text-slate-400">Objective Title</label>
             <input name="title" defaultValue={task.title} required className="w-full bg-black border border-slate-700 text-shell-text px-3 py-2 outline-none focus:border-red-500 font-bold" />
           </div>
 
           <div className="grid grid-cols-2 gap-4">
              <div>
-                <label className="text-xs font-bold uppercase tracking-widest text-slate-500 flex items-center gap-1"><AlertTriangle className="w-3 h-3"/> Priority</label>
+                <label className="text-xs font-bold uppercase tracking-widest text-slate-400 flex items-center gap-1"><AlertTriangle className="w-3 h-3"/> Priority</label>
                 <select name="priority" defaultValue={task.priority} className="w-full bg-black border border-slate-700 text-shell-text px-3 py-2 outline-none focus:border-red-500">
                   <option value="low">Low</option>
                   <option value="medium">Medium</option>
@@ -52,7 +52,7 @@ function SortableTaskItem({ task }: { task: any }) {
                 </select>
              </div>
              <div>
-                <label className="text-xs font-bold uppercase tracking-widest text-slate-500">Category</label>
+                <label className="text-xs font-bold uppercase tracking-widest text-slate-400">Category</label>
                 <select name="category" defaultValue={task.category} className="w-full bg-black border border-slate-700 text-shell-text px-3 py-2 outline-none focus:border-red-500">
                   <option value="work">Work</option>
                   <option value="learning">Learning</option>
@@ -65,18 +65,18 @@ function SortableTaskItem({ task }: { task: any }) {
 
           <div className="grid grid-cols-2 gap-4">
              <div>
-                <label className="text-xs font-bold uppercase tracking-widest text-slate-500">Estimated Time (mins)</label>
+                <label className="text-xs font-bold uppercase tracking-widest text-slate-400">Estimated Time (mins)</label>
                 <input name="estimatedTime" type="number" defaultValue={task.estimatedTime} className="w-full bg-black border border-slate-700 text-shell-text px-3 py-2 outline-none focus:border-red-500" />
              </div>
              <div>
-                <label className="text-xs font-bold uppercase tracking-widest text-slate-500">Actual Time (mins)</label>
+                <label className="text-xs font-bold uppercase tracking-widest text-slate-400">Actual Time (mins)</label>
                 <input name="actualTime" type="number" defaultValue={task.actualTime} className="w-full bg-black border border-slate-700 text-shell-text px-3 py-2 outline-none focus:border-red-500" />
              </div>
           </div>
 
           <div className="grid grid-cols-2 gap-4">
              <div>
-                <label className="text-xs font-bold uppercase tracking-widest text-slate-500">Energy Level</label>
+                <label className="text-xs font-bold uppercase tracking-widest text-slate-400">Energy Level</label>
                 <select name="energyLevel" defaultValue={task.energyLevel || "medium"} className="w-full bg-black border border-slate-700 text-shell-text px-3 py-2 outline-none focus:border-red-500">
                   <option value="low">Low</option>
                   <option value="medium">Medium</option>
@@ -84,57 +84,57 @@ function SortableTaskItem({ task }: { task: any }) {
                 </select>
              </div>
              <div>
-                <label className="text-xs font-bold uppercase tracking-widest text-slate-500">Assigned To</label>
+                <label className="text-xs font-bold uppercase tracking-widest text-slate-400">Assigned To</label>
                 <input name="assignedTo" defaultValue={task.assignedTo} className="w-full bg-black border border-slate-700 text-shell-text px-3 py-2 outline-none focus:border-red-500" />
              </div>
           </div>
 
           <div className="grid grid-cols-2 gap-4">
             <div>
-               <label className="text-xs font-bold uppercase tracking-widest text-slate-500">Tags (CSV)</label>
+               <label className="text-xs font-bold uppercase tracking-widest text-slate-400">Tags (CSV)</label>
                <input name="tags" defaultValue={task.tags?.join(", ")} className="w-full bg-black border border-slate-700 text-shell-text px-3 py-2 outline-none focus:border-red-500" />
             </div>
             <div>
-               <label className="text-xs font-bold uppercase tracking-widest text-slate-500">Dependencies (CSV)</label>
+               <label className="text-xs font-bold uppercase tracking-widest text-slate-400">Dependencies (CSV)</label>
                <input name="dependencies" defaultValue={task.dependencies?.join(", ")} className="w-full bg-black border border-slate-700 text-shell-text px-3 py-2 outline-none focus:border-red-500" />
             </div>
           </div>
           
           <div className="grid grid-cols-2 gap-4">
              <div className="space-y-1">
-               <label className="text-xs font-bold uppercase tracking-widest text-slate-500">Status Update</label>
+               <label className="text-xs font-bold uppercase tracking-widest text-slate-400">Status Update</label>
                <textarea name="statusUpdate" defaultValue={task.statusUpdate} rows={2} className="w-full bg-black border border-slate-700 text-shell-text px-3 py-1 outline-none focus:border-red-500 text-sm custom-scrollbar" />
              </div>
              <div className="space-y-1">
-               <label className="text-xs font-bold uppercase tracking-widest text-slate-500">Blockers</label>
+               <label className="text-xs font-bold uppercase tracking-widest text-slate-400">Blockers</label>
                <textarea name="blockers" defaultValue={task.blockers} rows={2} className="w-full bg-black border border-slate-700 text-shell-text px-3 py-1 outline-none focus:border-red-500 text-sm custom-scrollbar" />
              </div>
           </div>
           
           <div className="grid grid-cols-2 gap-4">
              <div className="space-y-1">
-               <label className="text-xs font-bold uppercase tracking-widest text-slate-500">Review Notes</label>
+               <label className="text-xs font-bold uppercase tracking-widest text-slate-400">Review Notes</label>
                <textarea name="reviewNotes" defaultValue={task.reviewNotes} rows={2} className="w-full bg-black border border-slate-700 text-shell-text px-3 py-1 outline-none focus:border-red-500 text-sm custom-scrollbar" />
              </div>
              <div className="space-y-1">
-               <label className="text-xs font-bold uppercase tracking-widest text-slate-500">Cost / Value</label>
+               <label className="text-xs font-bold uppercase tracking-widest text-slate-400">Cost / Value</label>
                <input name="cost" defaultValue={task.cost} className="w-full bg-black border border-slate-700 text-shell-text px-3 py-2 outline-none focus:border-red-500" />
              </div>
           </div>
 
           <div className="grid grid-cols-2 gap-4">
              <div>
-                <label className="text-xs font-bold uppercase tracking-widest text-slate-500 flex items-center gap-1"><Calendar className="w-3 h-3"/> Due Date (Deadline)</label>
+                <label className="text-xs font-bold uppercase tracking-widest text-slate-400 flex items-center gap-1"><Calendar className="w-3 h-3"/> Due Date (Deadline)</label>
                 <input type="datetime-local" name="dueDate" defaultValue={task.dueDate ? new Date(task.dueDate).toISOString().slice(0,16) : ""} className="w-full bg-black border border-slate-700 text-shell-text px-3 py-2 outline-none focus:border-red-500 text-sm" />
              </div>
              <div>
-                <label className="text-xs font-bold uppercase tracking-widest text-slate-500 flex items-center gap-1"><Clock className="w-3 h-3"/> Reminder Alert</label>
+                <label className="text-xs font-bold uppercase tracking-widest text-slate-400 flex items-center gap-1"><Clock className="w-3 h-3"/> Reminder Alert</label>
                 <input type="datetime-local" name="reminderDate" defaultValue={task.reminderDate ? new Date(task.reminderDate).toISOString().slice(0,16) : ""} className="w-full bg-black border border-slate-700 text-shell-text px-3 py-2 outline-none focus:border-red-500 text-sm" />
              </div>
           </div>
 
           <div>
-             <label className="text-xs font-bold uppercase tracking-widest text-slate-500 flex items-center gap-1"><LinkIcon className="w-3 h-3"/> Source URL (Email/Link)</label>
+             <label className="text-xs font-bold uppercase tracking-widest text-slate-400 flex items-center gap-1"><LinkIcon className="w-3 h-3"/> Source URL (Email/Link)</label>
              <input name="sourceUrl" defaultValue={task.sourceUrl} className="w-full bg-black border border-slate-700 text-shell-text px-3 py-2 outline-none focus:border-red-500" placeholder="https://..." />
           </div>
 
@@ -164,12 +164,12 @@ function SortableTaskItem({ task }: { task: any }) {
               {completed && <Check className="w-3 h-3 text-black font-bold" />}
             </button>
             <div className="flex-1 min-w-0">
-              <span className={`text-base font-bold block truncate ${completed ? 'line-through text-slate-600' : isOverdue ? 'text-red-400' : 'text-slate-200'}`}>
+              <span className={`text-base font-bold block break-words ${completed ? 'line-through text-slate-400' : isOverdue ? 'text-red-400' : 'text-slate-200'}`}>
                 {task.title}
               </span>
               <div className="flex flex-wrap items-center gap-2 mt-1">
                 <span className={`text-[10px] uppercase tracking-widest font-bold ${priorityColor}`}>[{task.priority}]</span>
-                <span className="text-[10px] uppercase tracking-widest text-slate-500 border border-slate-800 px-1">{task.category}</span>
+                <span className="text-[10px] uppercase tracking-widest text-slate-400 border border-slate-800 px-1">{task.category}</span>
                 {task.dueDate && (
                   <span className={`text-[10px] uppercase tracking-widest font-bold flex items-center gap-1 px-1.5 py-0.5 border ${isOverdue ? 'text-red-500 border-red-500 bg-red-900/20' : 'text-amber-400 border-amber-500/50 bg-amber-900/20'}`}>
                     <Calendar className="w-3 h-3"/> {isOverdue ? "OVERDUE:" : "DUE:"} {new Date(task.dueDate).toLocaleString()}
@@ -190,10 +190,10 @@ function SortableTaskItem({ task }: { task: any }) {
           </div>
           
           <div className="flex items-center gap-2 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition shrink-0">
-            <button onClick={() => setIsEditing(true)} className="text-slate-500 hover:text-blue-400 transition p-1">
+            <button onClick={() => setIsEditing(true)} className="text-slate-400 hover:text-blue-400 transition p-1">
               <Edit2 className="w-4 h-4" />
             </button>
-            <button onClick={handleDelete} className="text-slate-500 hover:text-red-400 transition p-1">
+            <button onClick={handleDelete} className="text-slate-400 hover:text-red-400 transition p-1">
               <Trash2 className="w-4 h-4" />
             </button>
           </div>
@@ -203,7 +203,7 @@ function SortableTaskItem({ task }: { task: any }) {
         {(!completed || task.statusUpdate || task.reviewNotes) && (
           <div className="pl-8 space-y-3 mt-2">
             {(task.estimatedTime || task.actualTime || task.energyLevel || task.assignedTo || task.cost) && (
-              <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 text-[10px] font-mono text-slate-500 bg-slate-900/50 p-2 border border-slate-800 rounded">
+              <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 text-[10px] font-mono text-slate-400 bg-slate-900/50 p-2 border border-slate-800 rounded">
                 {task.estimatedTime && <div><span className="font-bold text-slate-400 uppercase">Est:</span> {task.estimatedTime}m</div>}
                 {task.actualTime && <div><span className="font-bold text-slate-400 uppercase">Actual:</span> {task.actualTime}m</div>}
                 {task.energyLevel && <div><span className="font-bold text-slate-400 uppercase">Energy:</span> {task.energyLevel}</div>}
@@ -216,19 +216,19 @@ function SortableTaskItem({ task }: { task: any }) {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                 {task.statusUpdate && (
                   <div className="bg-slate-900 border border-slate-800 p-2">
-                    <span className="text-[9px] uppercase tracking-widest font-bold text-blue-400/70 block mb-1">Status Update</span>
+                    <span className="text-[10px] uppercase tracking-widest font-bold text-blue-400/70 block mb-1">Status Update</span>
                     <div className="text-slate-400 whitespace-pre-wrap">{task.statusUpdate}</div>
                   </div>
                 )}
                 {task.blockers && (
                   <div className="bg-red-900/10 border border-red-900/30 p-2">
-                    <span className="text-[9px] uppercase tracking-widest font-bold text-red-500/70 block mb-1">Blockers</span>
+                    <span className="text-[10px] uppercase tracking-widest font-bold text-red-500/70 block mb-1">Blockers</span>
                     <div className="text-red-400/80 whitespace-pre-wrap">{task.blockers}</div>
                   </div>
                 )}
                 {task.reviewNotes && (
                   <div className="bg-slate-900 border border-slate-800 p-2 sm:col-span-2">
-                    <span className="text-[9px] uppercase tracking-widest font-bold text-green-500/70 block mb-1">Review Notes</span>
+                    <span className="text-[10px] uppercase tracking-widest font-bold text-green-500/70 block mb-1">Review Notes</span>
                     <div className="text-slate-400 whitespace-pre-wrap">{task.reviewNotes}</div>
                   </div>
                 )}
@@ -239,7 +239,7 @@ function SortableTaskItem({ task }: { task: any }) {
               <div className="flex flex-col gap-1 mt-2">
                 {task.dependencies?.length > 0 && (
                   <div className="flex items-center gap-2">
-                    <span className="text-[9px] uppercase tracking-widest font-bold text-slate-600">Deps:</span>
+                    <span className="text-[10px] uppercase tracking-widest font-bold text-slate-400">Deps:</span>
                     <div className="flex flex-wrap gap-1">
                       {task.dependencies.map((dep: string, i: number) => (
                         <span key={i} className="text-[10px] px-1.5 py-0.5 bg-slate-900 text-slate-400 border border-slate-700/50">{dep}</span>
@@ -249,10 +249,10 @@ function SortableTaskItem({ task }: { task: any }) {
                 )}
                 {task.tags?.length > 0 && (
                   <div className="flex items-center gap-2">
-                    <span className="text-[9px] uppercase tracking-widest font-bold text-slate-600">Tags:</span>
+                    <span className="text-[10px] uppercase tracking-widest font-bold text-slate-400">Tags:</span>
                     <div className="flex flex-wrap gap-1">
                       {task.tags.map((tag: string, i: number) => (
-                        <span key={i} className="text-[10px] px-1.5 py-0.5 text-slate-500 border border-slate-800/50 border-dashed">#{tag}</span>
+                        <span key={i} className="text-[10px] px-1.5 py-0.5 text-slate-400 border border-slate-800/50 border-dashed">#{tag}</span>
                       ))}
                     </div>
                   </div>

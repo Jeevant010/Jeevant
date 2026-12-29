@@ -11,6 +11,19 @@ import { getBriefing } from "@/lib/agent/briefing";
 import { draftReply, getMessage, listMessages, summarizeMessage, summarizeMessages } from "@/lib/integrations/gmail-read";
 import { checkConflicts, findFreeSlot, listUpcoming } from "@/lib/integrations/calendar-read";
 import { safeFetch } from "@/lib/http/fetch";
+import { searchTools, describeTool } from "./registry";
+import { isToolDisabled, refreshToolHealth } from "./reliability";
+import { refreshConnectorRegistry } from "@/lib/connectors/store";
+import { executeDynamicTool, executeHttpRequest } from "@/lib/connectors/execute";
+import {
+  codeExecutionAvailable,
+  codeExecutionUnavailableReason,
+  normalizeCodeLanguage,
+} from "./code-run";
+import { readUrl } from "./read-url";
+import { describeUiSteps, normalizeApp, normalizeUiSteps } from "./ui";
+
+export { TOOL_CATALOG } from "./registry";
 
 export type ToolResult = {
   ok: boolean;
@@ -19,46 +32,7 @@ export type ToolResult = {
   data?: unknown;
 };
 
-export const TOOL_CATALOG = `
-create_task        args: { title, priority?: "low"|"medium"|"high", dueDate?: ISO }
-complete_task      args: { query }           // marks the first matching task done
-delete_task        args: { query, confirm }  // confirm must be true; otherwise ask the user
-create_note        args: { title, content, tags?: string[] }
-delete_note        args: { query, confirm }
-search_notes       args: { query }
-create_project     args: { title, description, techStack?: string[], status?: "building"|"live"|"planned"|"stopped" }
-create_post        args: { title, body, channels?: string[] }
-add_achievement    args: { title, description?: string, when?: string }
-remember           args: { text, tags?: string[] }   // durable memory about the user
-recall             args: { query? }                  // search memories
-web_search         args: { query }             // free instant-answer search
-weather            args: { city }
-send_message       args: { channel: "whatsapp"|"sms"|"call", to, body }
-send_message_to    args: { name, channel: "whatsapp"|"sms"|"call", body }  // resolves a saved contact
-remind             args: { what, when }         // when = ISO datetime
-news               args: { count? }             // Hacker News top stories
-summarize          args: { text }               // 3-bullet summary of an email/message
-suggest_reply      args: { text, tone? }        // reply drafted in your learned style
-log_activity       args: { kind, label, minutes, intended? }
-start_activity     args: { kind, label }
-stop_activity      args: { }
-day_summary        args: { }
-list_templates     args: { kind? }
-list_tasks         args: {}
-get_briefing       args: {}                  // live state: tasks, approvals, focus, activity
-list_approvals     args: {}                  // pending approvals waiting on the user
-start_focus        args: { intent }          // start a focus session
-end_focus          args: {}                  // close the active focus session
-open_page          args: { page }            // navigate: home, projects, journey, cv, research, library, contact, dashboard, planner, notes, career, learning, approvals, studio, voice, tracker, messages, contacts, integrations, automations, guardrails, arsenal, media, templates, style
-gmail_search       args: { query, count? }        // read-only Gmail search
-read_email         args: { id }                   // full message body
-summarize_email    args: { id }                   // 3 bullets + the action it needs
-email_digest       args: { query?, count? }       // one summary of recent mail
-draft_email_reply  args: { id, instruction? }     // queues a Gmail draft approval
-check_availability args: { start?, end?, minutes?, workStart?, workEnd? }  // real free/busy
-upcoming_events    args: { days?, max? }          // next events from Google Calendar
-schedule_block     args: { title, start, minutes?, notes? }  // queues a calendar approval
-`.trim();
+
 
 const PAGES: Record<string, { path: string; label: string }> = {
   home: { path: "/", label: "home" },
@@ -137,6 +111,14 @@ export async function executeTool(tool: string, args: any): Promise<ToolResult> 
     await connectDB();
   } catch (error) {
     return { ok: false, result: `Database unavailable: ${(error as Error).message}` };
+  }
+
+  await refreshToolHealth();
+  if (isToolDisabled(tool)) {
+    return {
+      ok: false,
+      result: `Tool "${tool}" is disabled in Reliability. Re-enable it from Settings before using it.`,
+    };
   }
 
   switch (tool) {
@@ -274,6 +256,146 @@ export async function executeTool(tool: string, args: any): Promise<ToolResult> 
       return { ok: true, result: `Added achievement "${doc.title}".` };
     }
 
+    case "create_contact": {
+      const name = String(args?.name || "").trim();
+      if (!name) return { ok: false, result: "A contact needs a name." };
+      const phone = String(args?.phone || "").trim();
+      const whatsapp = String(args?.whatsapp || phone).trim();
+      const email = String(args?.email || "").trim();
+
+      const existing = await Contact.findOne({
+        name: new RegExp(`^${name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`, "i"),
+      });
+      if (existing) {
+        if (phone) existing.phone = phone;
+        if (whatsapp) existing.whatsapp = whatsapp;
+        if (email) existing.email = email;
+        await existing.save();
+        return { ok: true, result: `Updated contact "${existing.name}".` };
+      }
+
+      const contact = await Contact.create({ name, phone, whatsapp, email });
+      return { ok: true, result: `Added contact "${contact.name}".` };
+    }
+
+    case "list_contacts": {
+      const contacts = await Contact.find({}).sort({ name: 1 }).limit(50);
+      return {
+        ok: true,
+        result: contacts.length ? `${contacts.length} contact(s).` : "No contacts saved.",
+        data: contacts.map((contact: any) => ({
+          name: contact.name,
+          phone: contact.phone,
+          whatsapp: contact.whatsapp,
+          email: contact.email,
+        })),
+      };
+    }
+
+    case "search_tools": {
+      const query = String(args?.query || "").trim();
+      if (!query) return { ok: false, result: "What capability are you looking for?" };
+      const found = searchTools(query, 12);
+      return {
+        ok: true,
+        result: found.length
+          ? `Found ${found.length} tool(s): ${found.map((entry) => entry.name).join(", ")}. Call describe_tool for the schema, then call the tool.`
+          : `No tools matched "${query}".`,
+        data: found.map((entry) => ({
+          name: entry.name,
+          args: entry.args,
+          description: entry.description,
+          risk: entry.risk,
+          kind: entry.dynamic?.kind || "builtin",
+        })),
+      };
+    }
+
+    case "describe_tool": {
+      const name = String(args?.name || "").trim();
+      const entry = describeTool(name);
+      if (!entry) return { ok: false, result: `No tool named "${name}". Try search_tools first.` };
+      const schema = entry.inputSchema ? JSON.stringify(entry.inputSchema) : entry.args;
+      return {
+        ok: true,
+        result: `${entry.name} ${schema}\n${entry.description}\nRisk: ${entry.risk}.`,
+        data: {
+          name: entry.name,
+          args: schema,
+          description: entry.description,
+          risk: entry.risk,
+          kind: entry.dynamic?.kind || "builtin",
+        },
+      };
+    }
+
+    case "http_request":
+      return executeHttpRequest(args || {});
+
+    case "run_code": {
+      if (!codeExecutionAvailable()) {
+        return { ok: false, result: codeExecutionUnavailableReason() };
+      }
+      const language = normalizeCodeLanguage(args?.language) || "javascript";
+      const code = String(args?.code || "").trim();
+      if (!code) return { ok: false, result: "No code was provided." };
+      if (code.length > 20_000) return { ok: false, result: "Keep the code under 20,000 characters." };
+
+      const guard = await evaluateExternalAction({
+        kind: "code",
+        target: language,
+        meta: { bytes: code.length },
+      });
+      if (!guard.allowed) return { ok: false, result: guard.reason };
+
+      const doc = await Approval.create({
+        kind: "code",
+        title: `Run ${language}`,
+        detail: `${code.replace(/\s+/g, " ").slice(0, 900)}`,
+        payload: { language, code, input: args?.input },
+        status: "pending",
+      });
+      return {
+        ok: true,
+        result: `Queued ${language} code for approval. Nothing has executed yet.${
+          language === "python" ? " Python runs with network and file access outside its temp dir blocked." : " JavaScript runs with network, subprocesses, and file access outside its temp dir blocked."
+        }`,
+        data: { approvalId: String(doc._id), language },
+      };
+    }
+
+    case "read_url":
+      return readUrl(args || {});
+
+    case "ui_action": {
+      const app = normalizeApp(args?.app);
+      if (app.error) return { ok: false, result: app.error };
+      const normalized = normalizeUiSteps(args?.steps);
+      if (normalized.error) return { ok: false, result: normalized.error };
+      const note = String(args?.note || "").trim().slice(0, 500);
+
+      const guard = await evaluateExternalAction({
+        kind: "ui",
+        target: app.packageName,
+        meta: { steps: normalized.steps.length },
+      });
+      if (!guard.allowed) return { ok: false, result: guard.reason };
+
+      const detail = `${note ? `${note}\n\n` : ""}${describeUiSteps(normalized.steps)}`;
+      const doc = await Approval.create({
+        kind: "ui",
+        title: `UI: ${app.label} (${app.packageName})`,
+        detail,
+        payload: { app: app.packageName, label: app.label, steps: normalized.steps },
+        status: "pending",
+      });
+      return {
+        ok: true,
+        result: `Queued a ${normalized.steps.length}-step UI action on ${app.label} for approval. Nothing has run yet; after you approve, tap Run on this phone in Approvals.`,
+        data: { approvalId: String(doc._id), steps: normalized.steps },
+      };
+    }
+
     case "remember": {
       const text = String(args?.text || "").trim();
       if (!text) return { ok: false, result: "Nothing to remember." };
@@ -354,7 +476,11 @@ export async function executeTool(tool: string, args: any): Promise<ToolResult> 
           payload: { to, body },
           status: "pending",
         });
-        return { ok: true, result: `Queued ${kind} "${doc.title}" for approval. Nothing sent yet.` };
+        return {
+          ok: true,
+          result: `Queued ${kind} "${doc.title}" for approval. Nothing sent yet.`,
+          data: { approvalId: String(doc._id), channel: kind, to, body, name: "" },
+        };
       }
 
       const doc = await Approval.create({
@@ -434,7 +560,12 @@ export async function executeTool(tool: string, args: any): Promise<ToolResult> 
         payload: { to, body },
         status: "pending",
       });
-      return { ok: true, result: `Queued ${channel} "${doc.title}" for approval. Nothing sent yet.` };
+      return {
+        ok: true,
+        result: `Queued ${channel} "${doc.title}" for approval. Open Approvals to review, edit, and send or call.`,
+        // The phone app uses this to confirm the message in the chat itself.
+        data: { approvalId: String(doc._id), channel, to, body, name: "" },
+      };
     }
 
     case "send_message_to": {
@@ -444,13 +575,25 @@ export async function executeTool(tool: string, args: any): Promise<ToolResult> 
       if (!name) return { ok: false, result: "Which contact?" };
 
       const contact: any = await Contact.findOne({ name: { $regex: name, $options: "i" } });
-      if (!contact) return { ok: false, result: `No contact named "${name}". Add them in /contacts.` };
+      if (!contact) {
+        return {
+          ok: false,
+          result: `No contact named "${name}". Ask the user for their phone or WhatsApp number, then save it with create_contact.`,
+          data: { needsNumber: name, channel, body },
+        };
+      }
 
       const to =
         channel === "whatsapp"
           ? contact.whatsapp || contact.phone
           : contact.phone || contact.whatsapp;
-      if (!to) return { ok: false, result: `"${contact.name}" has no phone number saved.` };
+      if (!to) {
+        return {
+          ok: false,
+          result: `"${contact.name}" has no phone number saved. Ask the user for the number, then save it with create_contact.`,
+          data: { needsNumber: contact.name, channel, body },
+        };
+      }
 
       const guard = await evaluateExternalAction({ kind: channel, target: to, meta: { contact: contact.name } });
       if (!guard.allowed) return { ok: false, result: guard.reason };
@@ -462,7 +605,11 @@ export async function executeTool(tool: string, args: any): Promise<ToolResult> 
         payload: { to, body },
         status: "pending",
       });
-      return { ok: true, result: `Queued ${channel} to ${contact.name} for approval. Nothing sent yet.` };
+      return {
+        ok: true,
+        result: `Queued ${channel} to ${contact.name} for approval. Open Approvals to review, edit, and send or call.`,
+        data: { approvalId: String(doc._id), channel, to, body, name: contact.name },
+      };
     }
 
     case "remind": {
@@ -649,8 +796,12 @@ export async function executeTool(tool: string, args: any): Promise<ToolResult> 
     }
 
     case "gmail_search": {
-      const query = String(args?.query || "").trim();
-      if (!query) return { ok: false, result: "Give me something to search for." };
+      let query = String(args?.query || "").trim();
+      // "read my latest email" has no search terms; default to recent inbox
+      // mail instead of failing the whole request.
+      if (!query || /^(latest|recent|newest|my\s+(latest|recent)\s+(email|mail|inbox)?)$/i.test(query)) {
+        query = "in:inbox newer_than:14d";
+      }
       const found = await listMessages({ query, count: Number(args?.count) || 8 });
       return {
         ok: found.ok,
@@ -791,7 +942,16 @@ export async function executeTool(tool: string, args: any): Promise<ToolResult> 
       return { ok: true, result: `Opening ${page.label}.`, data: { path: page.path } };
     }
 
-    default:
+    default: {
+      // Dynamic connector tools are registered before planning. If a caller
+      // invokes one directly (e.g. a queued action), refresh once and retry.
+      let entry = describeTool(tool);
+      if (!entry) {
+        await refreshConnectorRegistry(true);
+        entry = describeTool(tool);
+      }
+      if (entry?.dynamic) return executeDynamicTool(entry, args || {});
       return { ok: false, result: `Unknown tool "${tool}".` };
+    }
   }
 }

@@ -112,8 +112,8 @@ export function SortableApplicationCard({ app }: { app: any }) {
         <div className="flex justify-between items-start mb-1">
           <h4 className="text-lg font-bold text-shell-text uppercase truncate pr-2">{app.company}</h4>
           <div className="flex gap-2 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity">
-            <button onClick={() => setIsEditing(true)} className="text-slate-500 hover:text-blue-500 transition"><Edit2 className="w-4 h-4" /></button>
-            <button onClick={() => deleteApplication(app._id)} className="text-slate-500 hover:text-red-500 transition"><Trash2 className="w-4 h-4" /></button>
+            <button onClick={() => setIsEditing(true)} className="text-slate-400 hover:text-blue-500 transition"><Edit2 className="w-4 h-4" /></button>
+            <button onClick={() => deleteApplication(app._id)} className="text-slate-400 hover:text-red-500 transition"><Trash2 className="w-4 h-4" /></button>
           </div>
         </div>
         
@@ -126,10 +126,10 @@ export function SortableApplicationCard({ app }: { app: any }) {
             
             {/* Tags Row */}
             <div className="flex flex-wrap gap-2">
-              {app.location && <span className="text-[9px] uppercase tracking-widest bg-shell-surface px-2 py-0.5 border border-pink-900 text-shell-muted">{app.location}</span>}
-              {app.workModel && <span className="text-[9px] uppercase tracking-widest bg-shell-surface px-2 py-0.5 border border-pink-900 text-shell-muted">{app.workModel}</span>}
-              {app.interviews > 0 && <span className="text-[9px] uppercase tracking-widest bg-yellow-900/30 text-yellow-500 px-2 py-0.5 border border-yellow-900/50">Int: {app.interviews}</span>}
-              {app.referral && <span className="text-[9px] uppercase tracking-widest bg-blue-900/30 text-blue-400 px-2 py-0.5 border border-blue-900/50">Ref: {app.referral}</span>}
+              {app.location && <span className="text-[10px] uppercase tracking-widest bg-shell-surface px-2 py-0.5 border border-pink-900 text-shell-muted">{app.location}</span>}
+              {app.workModel && <span className="text-[10px] uppercase tracking-widest bg-shell-surface px-2 py-0.5 border border-pink-900 text-shell-muted">{app.workModel}</span>}
+              {app.interviews > 0 && <span className="text-[10px] uppercase tracking-widest bg-yellow-900/30 text-yellow-500 px-2 py-0.5 border border-yellow-900/50">Int: {app.interviews}</span>}
+              {app.referral && <span className="text-[10px] uppercase tracking-widest bg-blue-900/30 text-blue-400 px-2 py-0.5 border border-blue-900/50">Ref: {app.referral}</span>}
             </div>
 
             {/* Core Info Row */}
@@ -151,28 +151,28 @@ export function SortableApplicationCard({ app }: { app: any }) {
             {/* Details Blocks */}
             {app.notes && (
               <div className="text-xs text-slate-400 bg-shell-surface/50 border border-shell-border p-2">
-                <span className="text-[9px] uppercase tracking-widest font-bold block mb-1">Notes</span>
+                <span className="text-[10px] uppercase tracking-widest font-bold block mb-1">Notes</span>
                 <span className="whitespace-pre-wrap">{app.notes}</span>
               </div>
             )}
             
             {app.feedback && (
               <div className="text-xs text-slate-300 bg-shell-surface/50 border border-shell-border p-2">
-                <span className="text-[9px] uppercase tracking-widest font-bold block mb-1">Feedback</span>
+                <span className="text-[10px] uppercase tracking-widest font-bold block mb-1">Feedback</span>
                 <span className="whitespace-pre-wrap">{app.feedback}</span>
               </div>
             )}
 
             {app.benefits && (
               <div className="text-xs text-blue-300 bg-blue-900/10 border border-blue-900/50 p-2">
-                <span className="text-[9px] uppercase tracking-widest font-bold block mb-1 text-blue-400">Benefits</span>
+                <span className="text-[10px] uppercase tracking-widest font-bold block mb-1 text-blue-400">Benefits</span>
                 <span>{Array.isArray(app.benefits) ? app.benefits.join(", ") : app.benefits}</span>
               </div>
             )}
             
             {app.offerDetails && (
               <div className="text-xs text-green-300 bg-green-900/20 border border-green-900/50 p-2">
-                <span className="text-[9px] uppercase tracking-widest font-bold block mb-1 text-green-400">Offer Details</span>
+                <span className="text-[10px] uppercase tracking-widest font-bold block mb-1 text-green-400">Offer Details</span>
                 <span className="whitespace-pre-wrap">{app.offerDetails}</span>
               </div>
             )}

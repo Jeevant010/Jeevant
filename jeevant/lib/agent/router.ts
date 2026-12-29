@@ -190,8 +190,62 @@ export function routeIntent(prompt: string): RoutedIntent | null {
     };
   }
 
+  // --- Contacts (internal, no approval) -----------------------------------
+  const addContact = text.match(/^(?:add|create|save)\s+contact[:\s]+(.+)$/i);
+  if (addContact) {
+    const parts = addContact[1].split(/[,|]/).map((part) => part.trim()).filter(Boolean);
+    let name = parts.shift() || "";
+    const rest = [...parts];
+    if (name.includes(":")) {
+      const [head, ...tail] = name.split(":");
+      name = head.trim();
+      if (tail.join(":").trim()) rest.unshift(tail.join(":").trim());
+    }
+    const phone = rest.find((part) => /^[+\d][\d\s()-]{6,}$/.test(part)) || "";
+    const email = rest.find((part) => part.includes("@")) || "";
+    if (name) {
+      return {
+        reply: `Saving contact ${name}.`,
+        actions: [{ tool: "create_contact", args: { name, phone, whatsapp: phone, email } }],
+        confidence: "high",
+      };
+    }
+  }
+
+  if (/^(?:list|show)\s+contacts$/i.test(text)) {
+    return { reply: "Reading contacts.", actions: [{ tool: "list_contacts", args: {} }], confidence: "high" };
+  }
+
   // --- Messaging ----------------------------------------------------------
-  const call = text.match(/^(?:call|phone|ring)\s+([a-z0-9][a-z0-9 .'-]*?)(?:\s*[:\-]\s*([\s\S]+))?$/i);
+  // Direct numbers do not need a saved contact.
+  const callNumber = text.match(/^(?:call|phone|ring)\s+(\+?\d[\d\s()-]{6,})$/i);
+  if (callNumber) {
+    const to = callNumber[1].replace(/[^\d+]/g, "");
+    return {
+      reply: `Queuing a call to ${to}.`,
+      actions: [{ tool: "send_message", args: { channel: "call", to, body: "" } }],
+      confidence: "high",
+    };
+  }
+
+  const textNumber = text.match(/^(?:sms|text|whatsapp)\s+(\+?\d[\d\s()-]{6,})\s*[:\-]\s*([\s\S]+)$/i);
+  if (textNumber) {
+    const channel = /^sms\b/i.test(text) || /^text\b/i.test(text) ? "sms" : "whatsapp";
+    const to = textNumber[1].replace(/[^\d+]/g, "");
+    const body = clean(textNumber[2]);
+    return {
+      reply: `Queuing a ${channel} message to ${to}.`,
+      actions: [{ tool: "send_message", args: { channel, to, body } }],
+      confidence: "high",
+    };
+  }
+
+  // "Call the GitHub API" is not a phone call. Technical nouns must reach the
+  // planner so connector/http tools can handle them.
+  const technicalCall = /\b(endpoint|api|tool|connector|webhook|url|https?|server|method|function)\b/i.test(text);
+  const call = technicalCall
+    ? null
+    : text.match(/^(?:call|phone|ring)\s+([a-z0-9][a-z0-9 .'-]*?)(?:\s*[:\-]\s*([\s\S]+))?$/i);
   if (call) {
     const name = clean(call[1]);
     const body = clean(call[2]);

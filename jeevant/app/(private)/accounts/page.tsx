@@ -58,7 +58,7 @@ export default async function AccountsPage() {
             />
 
             <details className="border border-white/10 bg-black/20 p-3">
-              <summary className="cursor-pointer text-[9px] font-bold uppercase tracking-[0.18em] text-shell-muted">
+              <summary className="cursor-pointer text-[10px] font-bold uppercase tracking-[0.18em] text-shell-muted">
                 Guided fields (WhatsApp, Twilio, Telegram, email)
               </summary>
               <div className="mt-3 flex flex-col gap-2">
@@ -72,7 +72,7 @@ export default async function AccountsPage() {
               </div>
             </details>
 
-            <label className="text-[9px] font-bold uppercase tracking-[0.18em] text-shell-muted">Paste JSON</label>
+            <label className="text-[10px] font-bold uppercase tracking-[0.18em] text-shell-muted">Paste JSON</label>
             <textarea
               name="configJson"
               rows={7}
@@ -80,7 +80,7 @@ export default async function AccountsPage() {
               placeholder={JSON_EXAMPLE}
               className="border border-shell-border bg-black px-3 py-2 font-mono text-[11px] leading-5 text-shell-text outline-none focus:border-[color:var(--shell-accent)]"
             />
-            <p className="text-[9px] leading-4 tracking-wide text-shell-muted/70">
+            <p className="text-[10px] leading-4 tracking-wide text-shell-muted">
               Guided fields win when both are filled. Keys matching token, secret, key, webhook, password, or sid are
               stored as secrets.
             </p>
@@ -98,7 +98,7 @@ export default async function AccountsPage() {
         <div className="space-y-6">
           <section className="space-y-3">
             {accounts.length === 0 && (
-              <div className="panel-cyber p-8 text-center text-[11px] uppercase tracking-widest text-shell-muted/60">
+              <div className="panel-cyber p-8 text-center text-[11px] uppercase tracking-widest text-shell-muted">
                 No accounts yet. Messaging falls back to env vars.
               </div>
             )}
@@ -110,20 +110,20 @@ export default async function AccountsPage() {
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className={`border px-2 py-0.5 text-[9px] font-bold uppercase tracking-widest ${MODE_STYLE[meta?.mode || "manual"]}`}>
+                        <span className={`border px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest ${MODE_STYLE[meta?.mode || "manual"]}`}>
                           {meta?.mode || "manual"}
                         </span>
-                        <span className="text-[9px] uppercase tracking-widest text-shell-muted">{account.channel}</span>
+                        <span className="text-[10px] uppercase tracking-widest text-shell-muted">{account.channel}</span>
                         {account.isDefault && (
-                          <span className="flex items-center gap-1 text-[9px] uppercase tracking-widest text-[color:var(--shell-accent)]">
+                          <span className="flex items-center gap-1 text-[10px] uppercase tracking-widest text-[color:var(--shell-accent)]">
                             <Star className="h-3 w-3" /> default
                           </span>
                         )}
-                        <span className={`text-[9px] uppercase tracking-widest ${account.hasSecrets ? "text-emerald-400" : "text-amber-400"}`}>
+                        <span className={`text-[10px] uppercase tracking-widest ${account.hasSecrets ? "text-emerald-400" : "text-amber-400"}`}>
                           {account.hasSecrets ? "secrets set" : "no secrets"}
                         </span>
                         {account.configEncrypted ? (
-                          <span className="text-[9px] uppercase tracking-widest text-emerald-400/80">config encrypted</span>
+                          <span className="text-[10px] uppercase tracking-widest text-emerald-400/80">config encrypted</span>
                         ) : null}
                       </div>
                       <h3 className="mt-2 text-sm font-bold text-shell-text">{account.label}</h3>
@@ -131,11 +131,11 @@ export default async function AccountsPage() {
                         {Object.entries(account.config).map(([key, value]) => `${key}: ${String(value)}`).join(" · ") || "no config"}
                       </p>
                       {account.secretKeys.length > 0 ? (
-                        <p className="mt-1 text-[10px] uppercase tracking-[0.12em] text-shell-muted/60">
+                        <p className="mt-1 text-[10px] uppercase tracking-[0.12em] text-shell-muted">
                           secret keys: {account.secretKeys.join(", ")}
                         </p>
                       ) : null}
-                      {meta ? <p className="mt-2 text-[10px] leading-4 text-shell-muted/70">{meta.note}</p> : null}
+                      {meta ? <p className="mt-2 text-[10px] leading-4 text-shell-muted">{meta.note}</p> : null}
                     </div>
 
                     <div className="flex flex-wrap items-start gap-2">
@@ -163,7 +163,7 @@ export default async function AccountsPage() {
 
           <section className="panel-cyber p-5">
             <h2 className="text-[10px] font-bold uppercase tracking-[0.25em] text-shell-muted">Channel reality</h2>
-            <p className="mt-2 text-[10px] uppercase leading-5 tracking-[0.12em] text-shell-muted/70">
+            <p className="mt-2 text-[10px] uppercase leading-5 tracking-[0.12em] text-shell-muted">
               Direct and webhook post silently. Share opens the platform composer. Nothing here pretends to be more
               than it is.
             </p>
@@ -172,14 +172,14 @@ export default async function AccountsPage() {
                 <div key={channel.id} className="border border-white/5 bg-black/20 p-3">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="text-[11px] font-bold text-shell-text">{channel.label}</span>
-                    <span className={`border px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-[0.14em] ${MODE_STYLE[channel.mode]}`}>
+                    <span className={`border px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em] ${MODE_STYLE[channel.mode]}`}>
                       {channel.mode}
                     </span>
-                    <span className="text-[8px] uppercase tracking-[0.12em] text-shell-muted/60">
+                    <span className="text-[10px] uppercase tracking-[0.12em] text-shell-muted">
                       {channel.testable ? "testable" : "no probe"}
                     </span>
                   </div>
-                  <p className="mt-1.5 text-[10px] leading-4 text-shell-muted/70">{channel.note}</p>
+                  <p className="mt-1.5 text-[10px] leading-4 text-shell-muted">{channel.note}</p>
                 </div>
               ))}
             </div>

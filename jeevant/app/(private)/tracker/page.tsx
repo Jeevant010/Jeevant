@@ -99,7 +99,7 @@ export default async function TrackerPage() {
             <p className="mt-2 text-sm text-shell-text">
               {totals.sleep ? `${fmt(totals.sleep)} logged today` : "No sleep logged today."}
             </p>
-            <p className="mt-1 text-[10px] uppercase tracking-widest text-shell-muted/70">
+            <p className="mt-1 text-[10px] uppercase tracking-widest text-shell-muted">
               Target 7h. Log naps and nights in quick log.
             </p>
           </section>
@@ -153,7 +153,7 @@ export default async function TrackerPage() {
           <section className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             {["deep_work", "eating", "sleep", "waste"].map((kind) => (
               <div key={kind} className="panel-cyber p-3">
-                <div className="text-[9px] uppercase tracking-widest text-shell-muted">{kind.replace("_", " ")}</div>
+                <div className="text-[10px] uppercase tracking-widest text-shell-muted">{kind.replace("_", " ")}</div>
                 <div className="mt-1 text-lg font-bold text-shell-text">{fmt(totals[kind] || 0)}</div>
               </div>
             ))}
@@ -163,7 +163,7 @@ export default async function TrackerPage() {
             <h2 className="text-[10px] font-bold uppercase tracking-[0.25em] text-shell-muted">Today</h2>
             <div className="mt-3 flex max-h-[45vh] flex-col gap-2 overflow-y-auto custom-scrollbar">
               {activities.length === 0 && (
-                <p className="py-6 text-center text-[11px] uppercase tracking-widest text-shell-muted/60">
+                <p className="py-6 text-center text-[11px] uppercase tracking-widest text-shell-muted">
                   Nothing logged today.
                 </p>
               )}
@@ -173,7 +173,7 @@ export default async function TrackerPage() {
                 return (
                   <div key={activity._id} className="flex items-center gap-3 border-b border-white/5 pb-2 text-[11px]">
                     <span className="w-20 shrink-0 text-shell-muted">{time(activity.start)}</span>
-                    <span className={`border px-2 py-0.5 text-[9px] uppercase tracking-widest ${activity.kind === "waste" ? "border-rose-800/60 text-rose-300" : "border-white/10 text-shell-muted"}`}>
+                    <span className={`border px-2 py-0.5 text-[10px] uppercase tracking-widest ${activity.kind === "waste" ? "border-rose-800/60 text-rose-300" : "border-white/10 text-shell-muted"}`}>
                       {activity.kind}
                     </span>
                     <span className="min-w-0 flex-1 truncate text-shell-text">{activity.label}</span>

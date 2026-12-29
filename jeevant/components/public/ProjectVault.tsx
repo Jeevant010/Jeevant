@@ -49,7 +49,7 @@ export default function ProjectVault({ projects }: { projects: LiveProject[] }) 
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-2">
             {WORK_LANES.map((name) => (
               <div key={name} className="border border-[var(--line)] p-4">
-                <p className="text-[9px] uppercase tracking-[0.22em] text-[var(--muted)]">{name}</p>
+                <p className="text-[11px] uppercase tracking-[0.22em] text-[var(--muted)]">{name}</p>
                 <p className="mt-1 font-serif text-3xl leading-none">
                   {String(counts.get(name) || 0).padStart(2, "0")}
                 </p>
@@ -60,14 +60,14 @@ export default function ProjectVault({ projects }: { projects: LiveProject[] }) 
 
         <div className="mt-10 grid gap-10 lg:grid-cols-[15rem_1fr]">
           <aside className="lg:sticky lg:top-24 lg:h-fit">
-            <p className="text-[9px] uppercase tracking-[0.28em] text-[var(--muted)]">Lane</p>
+            <p className="text-[11px] uppercase tracking-[0.28em] text-[var(--muted)]">Lane</p>
             <div className="mt-3 flex flex-wrap gap-2 lg:flex-col lg:items-start">
               {(["All", ...WORK_LANES] as const).map((name) => (
                 <button
                   key={name}
                   type="button"
                   onClick={() => setLane(name)}
-                  className={`flex w-full items-center justify-between gap-3 border px-3 py-2 text-left text-[10px] uppercase tracking-[0.18em] transition ${
+                  className={`flex w-full items-center justify-between gap-3 border px-3 py-2 text-left text-[11px] uppercase tracking-[0.18em] transition ${
                     lane === name
                       ? "border-[var(--signal)] bg-[var(--signal)] text-[var(--ink)]"
                       : "border-[var(--line)] text-[var(--muted)] hover:border-[var(--signal)] hover:text-[var(--paper)]"
@@ -79,14 +79,14 @@ export default function ProjectVault({ projects }: { projects: LiveProject[] }) 
               ))}
             </div>
 
-            <p className="mt-8 text-[9px] uppercase tracking-[0.28em] text-[var(--muted)]">Status</p>
+            <p className="mt-8 text-[11px] uppercase tracking-[0.28em] text-[var(--muted)]">Status</p>
             <div className="mt-3 flex flex-wrap gap-2">
               {(["all", "live", "building", "planned", "stopped"] as const).map((name) => (
                 <button
                   key={name}
                   type="button"
                   onClick={() => setStatus(name)}
-                  className={`border px-2.5 py-1.5 text-[9px] uppercase tracking-[0.16em] transition ${
+                  className={`border px-2.5 py-1.5 text-[11px] uppercase tracking-[0.16em] transition ${
                     status === name
                       ? "border-[var(--signal)] text-[var(--signal)]"
                       : "border-[var(--line)] text-[var(--muted)] hover:text-[var(--paper)]"
@@ -107,7 +107,7 @@ export default function ProjectVault({ projects }: { projects: LiveProject[] }) 
                 placeholder="Search the record — try RAG, Unreal, MongoDB, game…"
                 className="w-full bg-transparent text-sm text-[var(--paper)] outline-none placeholder:text-[var(--muted)]/70"
               />
-              <span className="shrink-0 text-[9px] uppercase tracking-[0.18em] text-[var(--muted)]">
+              <span className="shrink-0 text-[11px] uppercase tracking-[0.18em] text-[var(--muted)]">
                 {items.length} shown
               </span>
             </div>
@@ -123,7 +123,7 @@ export default function ProjectVault({ projects }: { projects: LiveProject[] }) 
                   </span>
 
                   <div className="min-w-0">
-                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[9px] uppercase tracking-[0.2em] text-[var(--muted)]">
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] uppercase tracking-[0.2em] text-[var(--muted)]">
                       <span className="text-[var(--signal)]">{project.lane}</span>
                       <span>{project.status}</span>
                       <span>{project.language}</span>
@@ -139,7 +139,7 @@ export default function ProjectVault({ projects }: { projects: LiveProject[] }) 
                     {project.stack.length > 0 && (
                       <ul className="mt-3 flex flex-wrap gap-x-3 gap-y-1">
                         {project.stack.slice(0, 6).map((tech) => (
-                          <li key={tech} className="text-[9px] uppercase tracking-[0.16em] text-[var(--muted)]/80">
+                          <li key={tech} className="text-[11px] uppercase tracking-[0.16em] text-[var(--muted)]">
                             {tech}
                           </li>
                         ))}
@@ -150,7 +150,7 @@ export default function ProjectVault({ projects }: { projects: LiveProject[] }) 
                   <div className="flex items-center gap-2 sm:flex-col sm:items-end">
                     <Link
                       href={`/projects/${encodeURIComponent(project.slug)}`}
-                      className="inline-flex items-center gap-1.5 border border-[var(--line)] px-2.5 py-1.5 text-[9px] uppercase tracking-[0.16em] text-[var(--paper)] transition hover:border-[var(--signal)] hover:text-[var(--signal)]"
+                      className="inline-flex items-center gap-1.5 border border-[var(--line)] px-2.5 py-1.5 text-[11px] uppercase tracking-[0.16em] text-[var(--paper)] transition hover:border-[var(--signal)] hover:text-[var(--signal)]"
                     >
                       Dossier <ArrowUpRight className="h-3 w-3" />
                     </Link>
@@ -160,7 +160,7 @@ export default function ProjectVault({ projects }: { projects: LiveProject[] }) 
                         target="_blank"
                         rel="noreferrer"
                         aria-label={`Open ${project.title} on GitHub`}
-                        className="inline-flex items-center gap-1.5 border border-transparent px-2.5 py-1.5 text-[9px] uppercase tracking-[0.16em] text-[var(--muted)] transition hover:text-[var(--paper)]"
+                        className="inline-flex items-center gap-1.5 border border-transparent px-2.5 py-1.5 text-[11px] uppercase tracking-[0.16em] text-[var(--muted)] transition hover:text-[var(--paper)]"
                       >
                         <Github className="h-3 w-3" /> Repo
                       </a>

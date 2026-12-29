@@ -53,19 +53,19 @@ export default function FocusWatcher() {
         <div className="min-w-0 flex-1">
           <p className="font-bold uppercase tracking-widest text-[#c8b48a]">Focus check-in</p>
           <p className="mt-1 truncate text-shell-muted">{status.intent}</p>
-          <p className="mt-1 text-shell-muted/70">No check-in for {status.minutesSince} min.</p>
+          <p className="mt-1 text-shell-muted">No check-in for {status.minutesSince} min.</p>
           <div className="mt-2 flex gap-2">
             <button
               onClick={() => answer(false)}
               disabled={busy}
-              className="border border-emerald-700/60 px-2 py-1 text-[9px] font-bold uppercase tracking-widest text-emerald-300"
+              className="border border-emerald-700/60 px-2 py-1 text-[10px] font-bold uppercase tracking-widest text-emerald-300"
             >
               On task
             </button>
             <button
               onClick={() => answer(true)}
               disabled={busy}
-              className="border border-rose-800/60 px-2 py-1 text-[9px] font-bold uppercase tracking-widest text-rose-300"
+              className="border border-rose-800/60 px-2 py-1 text-[10px] font-bold uppercase tracking-widest text-rose-300"
             >
               Distracted
             </button>

@@ -6,6 +6,23 @@ function tool(prompt: string): string | undefined {
   return routeIntent(prompt)?.actions[0]?.tool;
 }
 
+test("routes direct phone numbers without a saved contact", () => {
+  const call = routeIntent("call +91 98765 43210");
+  assert.equal(call?.actions[0]?.tool, "send_message");
+  assert.equal(call?.actions[0]?.args.channel, "call");
+  assert.equal(call?.actions[0]?.args.to, "+919876543210");
+
+  const text = routeIntent("whatsapp 9876543210: hello");
+  assert.equal(text?.actions[0]?.tool, "send_message");
+  assert.equal(text?.actions[0]?.args.to, "9876543210");
+});
+
+test("does not treat API endpoint calls as phone calls", () => {
+  assert.equal(routeIntent("call the mockapi hello endpoint"), null);
+  assert.equal(routeIntent("call the GitHub API"), null);
+  assert.equal(tool("call Rahul"), "send_message_to");
+});
+
 test("routes fixed commands without an LLM", () => {
   assert.equal(tool("list tasks"), "list_tasks");
   assert.equal(tool("brief me"), "get_briefing");
@@ -69,6 +86,16 @@ test("routes calls and channel-specific messages by name", () => {
   const numbered = routeIntent("call Astra3D");
   assert.equal(numbered?.actions[0]?.args.channel, "call");
   assert.equal(numbered?.actions[0]?.args.name, "Astra3D");
+});
+
+test("creates contacts from chat without an approval gate", () => {
+  const contact = routeIntent("add contact Rahul: +919306130032, rahul@example.com");
+  assert.equal(contact?.actions[0]?.tool, "create_contact");
+  assert.equal(contact?.actions[0]?.args.name, "Rahul");
+  assert.equal(contact?.actions[0]?.args.phone, "+919306130032");
+  assert.equal(contact?.actions[0]?.args.email, "rahul@example.com");
+
+  assert.equal(tool("list contacts"), "list_contacts");
 });
 
 test("escalates ambiguous language instead of guessing", () => {

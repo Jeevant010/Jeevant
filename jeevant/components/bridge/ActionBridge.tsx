@@ -159,11 +159,11 @@ export default function ActionBridge() {
         <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.25em] text-shell-muted">
           <Link2 className="h-4 w-4" /> New bridge link
         </div>
-        <p className="mt-3 text-[10px] uppercase leading-5 tracking-[0.14em] text-shell-muted/70">
+        <p className="mt-3 text-[10px] uppercase leading-5 tracking-[0.14em] text-shell-muted">
           The link is the credential. It runs one whitelisted action, then expires.
         </p>
 
-        <label className="mt-4 block text-[9px] uppercase tracking-[0.18em] text-shell-muted">Action</label>
+        <label className="mt-4 block text-[10px] uppercase tracking-[0.18em] text-shell-muted">Action</label>
         <select
           value={actionId}
           onChange={(event) => chooseAction(event.target.value)}
@@ -187,7 +187,7 @@ export default function ActionBridge() {
             />
           ))}
           {meta?.fields.length === 0 ? (
-            <p className="border border-white/5 bg-black/20 px-3 py-2 text-[10px] uppercase tracking-[0.14em] text-shell-muted/70">
+            <p className="border border-white/5 bg-black/20 px-3 py-2 text-[10px] uppercase tracking-[0.14em] text-shell-muted">
               This action needs no arguments.
             </p>
           ) : null}
@@ -195,7 +195,7 @@ export default function ActionBridge() {
 
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
           <div>
-            <label className="block text-[9px] uppercase tracking-[0.18em] text-shell-muted">Label</label>
+            <label className="block text-[10px] uppercase tracking-[0.18em] text-shell-muted">Label</label>
             <input
               value={label}
               onChange={(event) => setLabel(event.target.value)}
@@ -204,7 +204,7 @@ export default function ActionBridge() {
             />
           </div>
           <div>
-            <label className="block text-[9px] uppercase tracking-[0.18em] text-shell-muted">Expires</label>
+            <label className="block text-[10px] uppercase tracking-[0.18em] text-shell-muted">Expires</label>
             <select
               value={ttl}
               onChange={(event) => setTtl(event.target.value)}
@@ -245,14 +245,14 @@ export default function ActionBridge() {
 
         {created ? (
           <div className="mt-4 border border-emerald-900/50 bg-emerald-950/15 p-3">
-            <p className="text-[9px] uppercase tracking-[0.18em] text-emerald-300">
+            <p className="text-[10px] uppercase tracking-[0.18em] text-emerald-300">
               Link created — shown once
             </p>
             <p className="mt-2 break-all font-mono text-[11px] leading-5 text-shell-text">{createdLink}</p>
             <button
               type="button"
               onClick={() => void copy(createdLink, "created")}
-              className="mt-2 inline-flex items-center gap-2 border border-emerald-700/50 px-2.5 py-1 text-[9px] uppercase tracking-[0.16em] text-emerald-300"
+              className="mt-2 inline-flex items-center gap-2 border border-emerald-700/50 px-2.5 py-1 text-[10px] uppercase tracking-[0.16em] text-emerald-300"
             >
               {copied === "created" ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
               {copied === "created" ? "Copied" : "Copy link"}
@@ -281,16 +281,16 @@ export default function ActionBridge() {
             {tokens.map((token) => (
               <div key={token.id} className="border border-white/5 bg-black/20 p-3">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className={`border px-2 py-0.5 text-[8px] font-bold uppercase tracking-[0.14em] ${STATUS_STYLE[token.status]}`}>
+                  <span className={`border px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em] ${STATUS_STYLE[token.status]}`}>
                     {token.status}
                   </span>
                   <span className="font-mono text-[11px] text-shell-text">{token.action}</span>
                   {token.label ? (
                     <span className="text-[10px] uppercase tracking-[0.12em] text-shell-muted">· {token.label}</span>
                   ) : null}
-                  <span className="ml-auto font-mono text-[9px] text-shell-muted/60">{token.hint}…</span>
+                  <span className="ml-auto font-mono text-[10px] text-shell-muted">{token.hint}…</span>
                 </div>
-                <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[9px] uppercase tracking-[0.12em] text-shell-muted/70">
+                <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[10px] uppercase tracking-[0.12em] text-shell-muted">
                   <span>
                     uses {token.uses}/{token.maxUses === 0 ? "∞" : token.maxUses}
                   </span>
@@ -302,7 +302,7 @@ export default function ActionBridge() {
                   <button
                     type="button"
                     onClick={() => void revoke(token.id)}
-                    className="mt-2 inline-flex items-center gap-1.5 border border-rose-900/40 px-2 py-1 text-[8px] uppercase tracking-[0.14em] text-rose-300 transition hover:bg-rose-950/30"
+                    className="mt-2 inline-flex items-center gap-1.5 border border-rose-900/40 px-2 py-1 text-[10px] uppercase tracking-[0.14em] text-rose-300 transition hover:bg-rose-950/30"
                   >
                     <Trash2 className="h-3 w-3" /> Revoke
                   </button>
@@ -310,7 +310,7 @@ export default function ActionBridge() {
               </div>
             ))}
             {tokens.length === 0 ? (
-              <p className="py-6 text-center text-[10px] uppercase tracking-[0.16em] text-shell-muted/60">
+              <p className="py-6 text-center text-[10px] uppercase tracking-[0.16em] text-shell-muted">
                 No links yet.
               </p>
             ) : null}
@@ -323,7 +323,7 @@ export default function ActionBridge() {
           </div>
           <div className="mt-3 grid gap-4 sm:grid-cols-2">
             <div>
-              <p className="text-[9px] font-bold uppercase tracking-[0.18em] text-shell-text">iOS Shortcuts</p>
+              <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-shell-text">iOS Shortcuts</p>
               <ol className="mt-2 space-y-1.5 text-[11px] leading-5 text-shell-muted">
                 <li>1. New Shortcut → Get Contents of URL.</li>
                 <li>2. URL: your bridge link.</li>
@@ -332,7 +332,7 @@ export default function ActionBridge() {
               </ol>
             </div>
             <div>
-              <p className="text-[9px] font-bold uppercase tracking-[0.18em] text-shell-text">Android</p>
+              <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-shell-text">Android</p>
               <ol className="mt-2 space-y-1.5 text-[11px] leading-5 text-shell-muted">
                 <li>1. Tasker → Net → HTTP Request, or MacroDroid → Webhook trigger.</li>
                 <li>2. Method: POST, URL: your bridge link.</li>
@@ -341,7 +341,7 @@ export default function ActionBridge() {
               </ol>
             </div>
           </div>
-          <p className="mt-3 border-t border-white/5 pt-3 text-[9px] uppercase leading-5 tracking-[0.12em] text-shell-muted/70">
+          <p className="mt-3 border-t border-white/5 pt-3 text-[10px] uppercase leading-5 tracking-[0.12em] text-shell-muted">
             A bridge link can only run its one action — it cannot read your data or reach other tools. Revoke it any
             time. For a lock-screen reminder rather than a button, that is Phase 6 push.
           </p>
@@ -362,7 +362,7 @@ function Field({
 }) {
   return (
     <div>
-      <label className="block text-[9px] uppercase tracking-[0.18em] text-shell-muted">
+      <label className="block text-[10px] uppercase tracking-[0.18em] text-shell-muted">
         {field.label}
         {field.required ? <span className="text-rose-400"> *</span> : null}
       </label>

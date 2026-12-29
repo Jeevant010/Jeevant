@@ -85,7 +85,7 @@
   --foreground: #e6edf2;
   --primary: #9fb8c8;
   --secondary: #6b7c88;
-  --accent: #b94747;
+  --accent: #dc7373;
 
   --shell-bg: #05070a;
   --shell-surface: #0b1016;
@@ -102,7 +102,7 @@
   --stage-paper: #e9eef1;
   --stage-muted: #94a5ae;
   --stage-line: rgba(233, 238, 241, 0.12);
-  --stage-signal: #b94747;
+  --stage-signal: #dc7373;
   --stage-accent2: #7f97a6;
   --stage-accent3: #8a5a5a;
 
@@ -176,6 +176,12 @@ body {
   color: var(--foreground);
   font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Keyboard focus is visible everywhere; mouse clicks do not trigger it. */
+:where(a, button, summary, [role="button"], input[type="radio"], input[type="checkbox"]):focus-visible {
+  outline: 2px solid #d8c7a0;
+  outline-offset: 3px;
 }
 
 .font-serif {
@@ -1105,7 +1111,9 @@ body {
 .palace-name {
   font-family: var(--font-serif), Georgia, serif;
   font-size: clamp(4.4rem, 15vw, 13rem);
-  line-height: 0.76;
+  /* Room for the descender of the J, which otherwise runs into the tagline. */
+  line-height: 0.86;
+  padding-bottom: 0.12em;
   letter-spacing: -0.06em;
   color: var(--paper);
   text-wrap: balance;
@@ -1189,7 +1197,7 @@ body {
   border: 1px solid rgba(243, 239, 230, 0.18);
   background: rgba(7, 7, 8, 0.72);
   padding: 0.65rem 0.8rem;
-  font-size: 0.58rem;
+  font-size: 0.66rem;
   letter-spacing: 0.24em;
   text-transform: uppercase;
   color: var(--paper);
@@ -1324,10 +1332,10 @@ body {
   align-items: center;
   gap: 0.5rem;
   border: 1px solid var(--line);
-  padding: 0.8rem 1.1rem;
-  font-size: 0.63rem;
+  padding: 0.85rem 1.15rem;
+  font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--paper);
   transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
@@ -1452,7 +1460,7 @@ body {
   padding: 1rem 1.25rem;
   background: linear-gradient(0deg, rgba(20, 18, 15, 0.85), transparent);
   color: #f3efe6;
-  font-size: 0.62rem;
+  font-size: 0.66rem;
   letter-spacing: 0.24em;
   text-transform: uppercase;
 }
@@ -1571,7 +1579,7 @@ body {
   writing-mode: vertical-rl;
   transform: rotate(180deg);
   padding: 0.5rem 0.2rem;
-  font-size: 0.58rem;
+  font-size: 0.66rem;
   letter-spacing: 0.08em;
   color: rgba(243, 239, 230, 0.78);
   transition: transform 0.35s ease, background 0.35s ease;
@@ -1766,4 +1774,137 @@ body {
     animation: none !important;
   }
   .portrait-plate { transform: none; }
+}
+/* Code Lab */
+.lab-editor {
+  display: flex;
+  height: clamp(300px, 48vh, 520px);
+  overflow: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  /* 16px stops phones from zooming in when the editor is focused. */
+  font-size: 16px;
+  line-height: 1.6;
+  tab-size: 4;
+}
+
+.lab-editor:focus-within {
+  box-shadow: inset 0 0 0 1px var(--signal);
+}
+
+.lab-gutter {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  height: max-content;
+  min-height: 100%;
+  padding: 0.9rem 0.7rem;
+  background: var(--deep);
+  color: var(--muted);
+  text-align: right;
+  user-select: none;
+}
+
+.lab-code {
+  position: relative;
+  flex: 1 0 auto;
+  height: max-content;
+  min-height: 100%;
+}
+
+.lab-code pre,
+.lab-code textarea {
+  margin: 0;
+  padding: 0.9rem 1.2rem 0.9rem 0.4rem;
+  border: 0;
+  font: inherit;
+  letter-spacing: 0;
+  white-space: pre;
+}
+
+.lab-code pre {
+  min-width: max-content;
+}
+
+.lab-code textarea {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  resize: none;
+  outline: none;
+  background: transparent;
+  color: transparent;
+  caret-color: var(--paper);
+}
+
+.lab-code textarea::selection {
+  background: rgba(154, 216, 189, 0.28);
+}
+
+.tok-comment { color: #8b9a9a; }
+.tok-string { color: #e6c98f; }
+.tok-number { color: #f0a58c; }
+.tok-keyword { color: #9ad8bd; }
+.tok-call { color: #a9c8f0; }
+
+.lab-tab,
+.lab-tool,
+.lab-run {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0 0.85rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.lab-tab:hover,
+.lab-tool:hover,
+.lab-tab[aria-pressed="true"] {
+  color: var(--paper);
+}
+
+.lab-tab[aria-pressed="true"] {
+  background: var(--signal-soft);
+}
+
+.lab-run {
+  min-width: 7.5rem;
+  background: var(--signal);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.lab-run:hover {
+  background: var(--paper);
+}
+
+.lab-item {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border-bottom: 1px solid var(--line);
+  padding: 0.65rem 0.75rem;
+  text-align: left;
+}
+
+.lab-item:hover,
+.lab-item[aria-current="true"] {
+  background: var(--signal-soft);
+}
+
+.lab-inline {
+  color: var(--paper);
+  font-size: 0.92em;
+}
+
+@media (min-width: 640px) {
+  .lab-editor { font-size: 14px; }
 }

@@ -24,7 +24,7 @@ export default async function GuardrailsPage() {
       icon={<ShieldAlert className="h-6 w-6 text-[#d8cfbe]" />}
       actions={
         <span className={`stat-chip text-center ${blocked ? "border-rose-800/60" : ""}`}>
-          <div className="text-[9px] uppercase tracking-widest text-shell-muted">Mode</div>
+          <div className="text-[10px] uppercase tracking-widest text-shell-muted">Mode</div>
           <div className={`text-sm font-black uppercase ${blocked ? "text-rose-300" : "text-emerald-300"}`}>
             {settings.mode}
           </div>
@@ -57,7 +57,7 @@ export default async function GuardrailsPage() {
                 placeholder={"hooks.slack.com\ndiscord.com\napi.telegram.org"}
                 className="resize-y border border-shell-border bg-black px-3 py-2 text-sm text-shell-text outline-none focus:border-[#c8b48a] custom-scrollbar"
               />
-              <span className="text-[10px] text-shell-muted/70">One hostname per line. Workflow HTTP steps to any other host are blocked.</span>
+              <span className="text-[10px] text-shell-muted">One hostname per line. Workflow HTTP steps to any other host are blocked.</span>
             </label>
 
             <button
@@ -68,7 +68,7 @@ export default async function GuardrailsPage() {
             </button>
           </form>
 
-          <div className="mt-5 border-t border-white/5 pt-4 text-[10px] leading-5 text-shell-muted/80">
+          <div className="mt-5 border-t border-white/5 pt-4 text-[10px] leading-5 text-shell-muted">
             <p className="font-bold uppercase tracking-widest text-shell-muted">Hard rules</p>
             <ul className="mt-2 space-y-1">
               <li>• No auto-send mode exists in the code.</li>
@@ -83,22 +83,22 @@ export default async function GuardrailsPage() {
           <h2 className="text-[10px] font-bold uppercase tracking-[0.25em] text-shell-muted">Audit log</h2>
           <div className="mt-4 flex max-h-[65vh] flex-col gap-2 overflow-y-auto custom-scrollbar">
             {logs.length === 0 && (
-              <p className="py-6 text-center text-[11px] uppercase tracking-widest text-shell-muted/60">
+              <p className="py-6 text-center text-[11px] uppercase tracking-widest text-shell-muted">
                 No decisions recorded yet.
               </p>
             )}
             {logs.map((log: any) => (
               <div key={log._id} className="flex flex-wrap items-center gap-2 border-b border-white/5 pb-2 text-[11px]">
-                <span className={`border px-2 py-0.5 text-[9px] font-bold uppercase tracking-widest ${DECISION_STYLE[log.decision] || ""}`}>
+                <span className={`border px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest ${DECISION_STYLE[log.decision] || ""}`}>
                   {log.decision}
                 </span>
                 <span className="font-bold uppercase tracking-widest text-shell-text">{log.action}</span>
                 <span className="min-w-0 truncate text-shell-muted">{log.target}</span>
-                <span className="ml-auto flex items-center gap-1 text-[9px] uppercase tracking-widest text-shell-muted/60">
+                <span className="ml-auto flex items-center gap-1 text-[10px] uppercase tracking-widest text-shell-muted">
                   {log.decision === "blocked" ? <ShieldX className="h-3 w-3 text-rose-400" /> : null}
                   {new Date(log.createdAt).toLocaleString()}
                 </span>
-                {log.reason && <span className="w-full pl-1 text-[10px] text-shell-muted/70">{log.reason}</span>}
+                {log.reason && <span className="w-full pl-1 text-[10px] text-shell-muted">{log.reason}</span>}
               </div>
             ))}
           </div>

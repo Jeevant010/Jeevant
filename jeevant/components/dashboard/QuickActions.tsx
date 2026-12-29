@@ -65,11 +65,11 @@ export default function QuickActions() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-[color:var(--shell-accent)]">Quick actions</p>
-          <p className="mt-1 text-[10px] uppercase tracking-[0.12em] text-shell-muted/70">
+          <p className="mt-1 text-[10px] uppercase tracking-[0.12em] text-shell-muted">
             Runs against the real database, then refreshes this board.
           </p>
         </div>
-        <span className="text-[9px] uppercase tracking-[0.14em] text-shell-muted/50">session-authenticated</span>
+        <span className="text-[10px] uppercase tracking-[0.14em] text-shell-muted">session-authenticated</span>
       </div>
 
       <div className="mt-4 flex flex-wrap gap-2">
@@ -79,7 +79,7 @@ export default function QuickActions() {
             type="button"
             disabled={!!busy}
             onClick={() => void run(shortcut.action, shortcut.args(), shortcut.action)}
-            className="inline-flex items-center gap-2 border border-white/10 px-3 py-2 text-[9px] font-bold uppercase tracking-[0.16em] text-shell-muted transition hover:border-[color:var(--shell-accent)]/40 hover:text-[color:var(--shell-accent)] disabled:opacity-40"
+            className="inline-flex items-center gap-2 border border-white/10 px-3 py-2 text-[10px] font-bold uppercase tracking-[0.16em] text-shell-muted transition hover:border-[color:var(--shell-accent)]/40 hover:text-[color:var(--shell-accent)] disabled:opacity-40"
           >
             {busy === shortcut.action ? (
               <Loader2 className="h-3 w-3 animate-spin" />
@@ -114,7 +114,7 @@ export default function QuickActions() {
           type="button"
           disabled={!!busy || !task.trim()}
           onClick={() => void addTask()}
-          className="inline-flex items-center gap-2 border border-[color:var(--shell-accent)]/40 bg-[color:var(--shell-accent)]/10 px-3 py-2 text-[9px] font-bold uppercase tracking-[0.16em] text-[color:var(--shell-accent)] disabled:opacity-40"
+          className="inline-flex items-center gap-2 border border-[color:var(--shell-accent)]/40 bg-[color:var(--shell-accent)]/10 px-3 py-2 text-[10px] font-bold uppercase tracking-[0.16em] text-[color:var(--shell-accent)] disabled:opacity-40"
         >
           {busy === "task" ? <Loader2 className="h-3 w-3 animate-spin" /> : <Plus className="h-3 w-3" />}
           Add

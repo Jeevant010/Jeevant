@@ -434,18 +434,18 @@ export default function Assistant({
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="hidden items-center gap-2 border border-white/10 px-2.5 py-1 text-[9px] uppercase tracking-[0.16em] text-shell-muted sm:flex">
+          <span className="hidden items-center gap-2 border border-white/10 px-2.5 py-1 text-[10px] uppercase tracking-[0.16em] text-shell-muted sm:flex">
             <span className={`h-1.5 w-1.5 rounded-full ${briefing.live ? "bg-emerald-400" : "bg-amber-400"}`} />
             {briefing.live ? "database live" : "archive mode"}
           </span>
-          <span className="hidden border border-white/10 px-2.5 py-1 text-[9px] uppercase tracking-[0.16em] text-shell-muted md:block">
+          <span className="hidden border border-white/10 px-2.5 py-1 text-[10px] uppercase tracking-[0.16em] text-shell-muted md:block">
             {briefing.provider}
           </span>
           {speaking && (
             <button
               type="button"
               onClick={stopSpeaking}
-              className="flex items-center gap-1.5 border border-rose-900/50 bg-rose-950/30 px-2.5 py-1.5 text-[9px] uppercase tracking-[0.16em] text-rose-300"
+              className="flex items-center gap-1.5 border border-rose-900/50 bg-rose-950/30 px-2.5 py-1.5 text-[10px] uppercase tracking-[0.16em] text-rose-300"
             >
               <VolumeX className="h-3 w-3" /> Stop
             </button>
@@ -469,13 +469,13 @@ export default function Assistant({
               setTts((value) => !value);
               stopSpeaking();
             }}
-            className="flex items-center gap-2 border border-white/10 px-2.5 py-1.5 text-[9px] uppercase tracking-[0.16em] text-shell-muted hover:text-shell-text"
+            className="flex items-center gap-2 border border-white/10 px-2.5 py-1.5 text-[10px] uppercase tracking-[0.16em] text-shell-muted hover:text-shell-text"
           >
             {tts ? <Volume2 className="h-3 w-3" /> : <VolumeX className="h-3 w-3" />}
             {tts ? "voice on" : "voice off"}
           </button>
 
-          <label className="flex items-center gap-2 text-[9px] uppercase tracking-[0.16em] text-shell-muted">
+          <label className="flex items-center gap-2 text-[10px] uppercase tracking-[0.16em] text-shell-muted">
             voice
             <select
               value={voiceName}
@@ -491,7 +491,7 @@ export default function Assistant({
             </select>
           </label>
 
-          <label className="flex items-center gap-2 text-[9px] uppercase tracking-[0.16em] text-shell-muted">
+          <label className="flex items-center gap-2 text-[10px] uppercase tracking-[0.16em] text-shell-muted">
             rate {rate.toFixed(2)}
             <input
               type="range"
@@ -504,7 +504,7 @@ export default function Assistant({
             />
           </label>
 
-          <span className="text-[9px] uppercase tracking-[0.16em] text-shell-muted/70">⌘K focuses the prompt · Esc stops speech</span>
+          <span className="text-[10px] uppercase tracking-[0.16em] text-shell-muted">⌘K focuses the prompt · Esc stops speech</span>
         </div>
       )}
 
@@ -515,7 +515,7 @@ export default function Assistant({
               <button
                 type="button"
                 onClick={() => setHistoryLimit((value) => value + 10)}
-                className="mx-auto flex items-center gap-2 border border-white/10 px-3 py-1.5 text-[9px] uppercase tracking-[0.16em] text-shell-muted hover:text-shell-text"
+                className="mx-auto flex items-center gap-2 border border-white/10 px-3 py-1.5 text-[10px] uppercase tracking-[0.16em] text-shell-muted hover:text-shell-text"
               >
                 <ChevronDown className="h-3 w-3" /> {hidden} earlier message{hidden === 1 ? "" : "s"}
               </button>
@@ -542,7 +542,7 @@ export default function Assistant({
                       </div>
                       {entry.provider && (
                         <p
-                          className={`mt-2 pl-6 text-[9px] uppercase tracking-[0.18em] ${
+                          className={`mt-2 pl-6 text-[10px] uppercase tracking-[0.18em] ${
                             entry.provider.startsWith("fallback") ? "text-amber-400" : "text-emerald-400/80"
                           }`}
                         >
@@ -601,7 +601,7 @@ export default function Assistant({
                   type="button"
                   disabled={busy}
                   onClick={() => void ask(item.prompt)}
-                  className="shrink-0 border border-white/10 px-2.5 py-1.5 text-[9px] uppercase tracking-[0.16em] text-shell-muted transition hover:border-emerald-500/40 hover:text-emerald-300 disabled:opacity-40"
+                  className="shrink-0 border border-white/10 px-2.5 py-1.5 text-[10px] uppercase tracking-[0.16em] text-shell-muted transition hover:border-emerald-500/40 hover:text-emerald-300 disabled:opacity-40"
                 >
                   {item.label}
                 </button>
@@ -626,7 +626,7 @@ export default function Assistant({
                   {recording && <span className="absolute inset-0 animate-ping rounded-full border border-rose-500/40" />}
                   {busy ? <Loader2 className="h-5 w-5 animate-spin" /> : recording ? <Square className="h-5 w-5" /> : <Mic className="h-5 w-5" />}
                 </button>
-                <span className="text-[8px] uppercase tracking-[0.16em] text-shell-muted">
+                <span className="text-[10px] uppercase tracking-[0.16em] text-shell-muted">
                   {recording ? "release" : "hold"}
                 </span>
               </div>
@@ -663,7 +663,7 @@ export default function Assistant({
               </form>
             </div>
 
-            <div className="mt-2 flex items-center justify-between text-[8px] uppercase tracking-[0.16em] text-shell-muted/60">
+            <div className="mt-2 flex items-center justify-between text-[10px] uppercase tracking-[0.16em] text-shell-muted">
               <span>Enter sends · Shift+Enter newline</span>
               <span className="flex items-center gap-1.5">
                 <span className={`h-1.5 w-1.5 rounded-full ${recording ? "bg-rose-400" : "bg-emerald-400/60"}`} />
@@ -678,7 +678,7 @@ export default function Assistant({
 
           <div className="border border-white/8 bg-black/30 p-4">
             <div className="flex items-center justify-between">
-              <p className="text-[9px] font-bold uppercase tracking-[0.22em] text-shell-muted">Session</p>
+              <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-shell-muted">Session</p>
               <span className="live-dot" />
             </div>
             <dl className="mt-3 space-y-2 text-[11px]">
@@ -699,7 +699,7 @@ export default function Assistant({
                 <dd className="text-shell-text">⌘K · Esc</dd>
               </div>
             </dl>
-            <p className="mt-3 border-t border-white/5 pt-3 text-[9px] uppercase leading-5 tracking-[0.12em] text-shell-muted/70">
+            <p className="mt-3 border-t border-white/5 pt-3 text-[10px] uppercase leading-5 tracking-[0.12em] text-shell-muted">
               Actions run against the same MongoDB collections as the admin pages. Outbound messages stay queued for
               approval.
             </p>
@@ -714,7 +714,7 @@ function BriefingCard({ briefing, onRefresh }: { briefing: Briefing; onRefresh: 
   return (
     <div className="border border-white/8 bg-black/30 p-4">
       <div className="flex items-center justify-between">
-        <p className="text-[9px] font-bold uppercase tracking-[0.22em] text-emerald-300">Live state</p>
+        <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-emerald-300">Live state</p>
         <button type="button" onClick={onRefresh} aria-label="Refresh briefing" className="text-shell-muted hover:text-shell-text">
           <RefreshCw className="h-3 w-3" />
         </button>
@@ -728,16 +728,16 @@ function BriefingCard({ briefing, onRefresh }: { briefing: Briefing; onRefresh: 
       <div className="mt-4 grid grid-cols-2 gap-2">
         {briefing.stats.map((stat) => (
           <div key={stat.label} className="border border-white/8 p-2.5">
-            <p className="text-[8px] uppercase tracking-[0.16em] text-shell-muted">{stat.label}</p>
+            <p className="text-[10px] uppercase tracking-[0.16em] text-shell-muted">{stat.label}</p>
             <p className="mt-1 font-serif text-2xl leading-none text-shell-text">{stat.value}</p>
-            <p className="mt-1 truncate text-[8px] uppercase tracking-[0.12em] text-shell-muted/70">{stat.detail}</p>
+            <p className="mt-1 truncate text-[10px] uppercase tracking-[0.12em] text-shell-muted">{stat.detail}</p>
           </div>
         ))}
       </div>
 
       {briefing.tasks.length > 0 && (
         <div className="mt-4">
-          <p className="text-[8px] uppercase tracking-[0.18em] text-shell-muted">Next up</p>
+          <p className="text-[10px] uppercase tracking-[0.18em] text-shell-muted">Next up</p>
           <ul className="mt-2 space-y-2">
             {briefing.tasks.slice(0, 4).map((task) => (
               <li key={task.title} className="flex items-start gap-2 text-[11px] leading-5">
@@ -747,7 +747,7 @@ function BriefingCard({ briefing, onRefresh }: { briefing: Briefing; onRefresh: 
                   }`}
                 />
                 <span className="flex-1 text-shell-text">{task.title}</span>
-                <span className="shrink-0 text-[8px] uppercase tracking-[0.12em] text-shell-muted">
+                <span className="shrink-0 text-[10px] uppercase tracking-[0.12em] text-shell-muted">
                   {dueLabel(task.due)}
                 </span>
               </li>
@@ -756,7 +756,7 @@ function BriefingCard({ briefing, onRefresh }: { briefing: Briefing; onRefresh: 
         </div>
       )}
 
-      <p className="mt-4 flex items-center gap-2 border-t border-white/5 pt-3 text-[8px] uppercase tracking-[0.16em] text-shell-muted/60">
+      <p className="mt-4 flex items-center gap-2 border-t border-white/5 pt-3 text-[10px] uppercase tracking-[0.16em] text-shell-muted">
         <Sparkles className="h-3 w-3" /> read from the database, not guessed
       </p>
     </div>
@@ -818,11 +818,11 @@ function ActionCard({
                     }`}
                   />
                   <span className="flex-1 text-shell-text">{task.title}</span>
-                  <span className="text-[8px] uppercase tracking-[0.12em] text-shell-muted">{dueLabel(task.due)}</span>
+                  <span className="text-[10px] uppercase tracking-[0.12em] text-shell-muted">{dueLabel(task.due)}</span>
                   <button
                     type="button"
                     onClick={() => onComplete(task.title)}
-                    className="border border-white/10 px-1.5 py-0.5 text-[8px] uppercase tracking-[0.12em] text-shell-muted hover:text-emerald-300"
+                    className="border border-white/10 px-1.5 py-0.5 text-[10px] uppercase tracking-[0.12em] text-shell-muted hover:text-emerald-300"
                   >
                     <Check className="h-3 w-3" />
                   </button>
@@ -836,11 +836,11 @@ function ActionCard({
               {approvals.map((item) => (
                 <li key={item.id || item.title} className="border-t border-white/5 pt-1.5">
                   <span className="text-shell-text">{item.title}</span>
-                  <span className="ml-2 text-[8px] uppercase tracking-[0.12em] text-shell-muted">{item.kind}</span>
+                  <span className="ml-2 text-[10px] uppercase tracking-[0.12em] text-shell-muted">{item.kind}</span>
                 </li>
               ))}
               <li>
-                <a href="/approvals" className="mt-1 inline-flex items-center gap-1 text-[9px] uppercase tracking-[0.14em] text-amber-300 underline underline-offset-2">
+                <a href="/approvals" className="mt-1 inline-flex items-center gap-1 text-[10px] uppercase tracking-[0.14em] text-amber-300 underline underline-offset-2">
                   Review approvals <ArrowUpRight className="h-3 w-3" />
                 </a>
               </li>
@@ -851,14 +851,14 @@ function ActionCard({
             <button
               type="button"
               onClick={onConfirm}
-              className="mt-2 border border-amber-600/50 bg-amber-900/30 px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.16em] text-amber-200 hover:bg-amber-900/50"
+              className="mt-2 border border-amber-600/50 bg-amber-900/30 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-amber-200 hover:bg-amber-900/50"
             >
               Confirm
             </button>
           )}
 
           {action.tool === "open_page" && action.ok && (
-            <p className="mt-1 text-[9px] uppercase tracking-[0.14em] text-emerald-300/80">
+            <p className="mt-1 text-[10px] uppercase tracking-[0.14em] text-emerald-300/80">
               navigating to {path}
             </p>
           )}

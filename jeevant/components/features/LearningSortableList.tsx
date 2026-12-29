@@ -128,9 +128,9 @@ function SortableItem({ item }: { item: any }) {
             {item.platform && <span className="px-2 py-0.5 bg-green-900/30 text-green-500 text-[10px] uppercase font-bold border border-green-900/50 whitespace-nowrap">{item.platform}</span>}
           </div>
           <div className="flex gap-2 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity">
-            <button onClick={() => setIsEditing(true)} className="text-slate-500 hover:text-blue-500 transition"><Edit2 className="w-4 h-4" /></button>
+            <button onClick={() => setIsEditing(true)} className="text-slate-400 hover:text-blue-500 transition"><Edit2 className="w-4 h-4" /></button>
             <form action={async () => { await deleteLearning(item._id); }}>
-              <button type="submit" className="text-slate-500 hover:text-red-500 transition"><Trash2 className="w-4 h-4" /></button>
+              <button type="submit" className="text-slate-400 hover:text-red-500 transition"><Trash2 className="w-4 h-4" /></button>
             </form>
           </div>
         </div>
@@ -188,14 +188,14 @@ function SortableItem({ item }: { item: any }) {
 
         {item.review && (
           <div className="bg-shell-surface/50 border border-green-900/50 p-3 mb-3">
-            <span className="text-[9px] uppercase tracking-widest font-bold text-green-700 block mb-1">Review & Notes</span>
+            <span className="text-[10px] uppercase tracking-widest font-bold text-green-700 block mb-1">Review & Notes</span>
             <div className="text-xs text-green-500/80 whitespace-pre-wrap font-sans">{item.review}</div>
           </div>
         )}
 
         {item.skillsGained?.length > 0 && (
           <div className="flex flex-wrap gap-1 mt-2">
-            <span className="text-[9px] uppercase tracking-widest font-bold text-green-700 self-center mr-2">Skills:</span>
+            <span className="text-[10px] uppercase tracking-widest font-bold text-green-700 self-center mr-2">Skills:</span>
             {item.skillsGained.map((skill: string, i: number) => (
               <span key={i} className="text-[10px] px-1.5 py-0.5 bg-green-900/20 text-green-500 border border-green-900/50">{skill}</span>
             ))}

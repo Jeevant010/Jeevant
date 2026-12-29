@@ -19,10 +19,10 @@ export function AddTaskForm() {
             name="title"
             required
             autoComplete="off"
-            placeholder="ENTER NEW OBJECTIVE... *" 
-            className="w-full bg-black border-b-2 border-slate-800 text-shell-text pl-12 pr-16 py-4 text-lg focus:border-red-600 focus:outline-none placeholder-slate-700 font-bold transition-colors"
+            placeholder="New objective" 
+            className="w-full bg-black border-b-2 border-slate-800 text-shell-text pl-12 pr-16 py-4 text-lg focus:border-red-600 focus:outline-none placeholder-slate-400 font-bold transition-colors"
           />
-          <button type="button" onClick={() => setShowAdvanced(!showAdvanced)} className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-300">
+          <button type="button" onClick={() => setShowAdvanced(!showAdvanced)} className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-300">
             {showAdvanced ? <ChevronUp className="w-5 h-5"/> : <ChevronDown className="w-5 h-5"/>}
           </button>
         </div>
@@ -32,7 +32,7 @@ export function AddTaskForm() {
             
             <div className="grid grid-cols-2 gap-4">
                <div>
-                  <label className="text-xs font-bold uppercase tracking-widest text-slate-500">Priority</label>
+                  <label className="text-xs font-bold uppercase tracking-widest text-slate-400">Priority</label>
                   <select name="priority" defaultValue="medium" className="w-full bg-black border border-slate-700 text-shell-text px-3 py-2 outline-none focus:border-red-500">
                     <option value="low">Low</option>
                     <option value="medium">Medium</option>
@@ -40,7 +40,7 @@ export function AddTaskForm() {
                   </select>
                </div>
                <div>
-                  <label className="text-xs font-bold uppercase tracking-widest text-slate-500">Category</label>
+                  <label className="text-xs font-bold uppercase tracking-widest text-slate-400">Category</label>
                   <select name="category" defaultValue="work" className="w-full bg-black border border-slate-700 text-shell-text px-3 py-2 outline-none focus:border-red-500">
                     <option value="work">Work</option>
                     <option value="learning">Learning</option>
@@ -53,11 +53,11 @@ export function AddTaskForm() {
 
             <div className="grid grid-cols-2 gap-4">
                <div>
-                  <label className="text-xs font-bold uppercase tracking-widest text-slate-500">Estimated Time (mins)</label>
+                  <label className="text-xs font-bold uppercase tracking-widest text-slate-400">Estimated Time (mins)</label>
                   <input name="estimatedTime" type="number" className="w-full bg-black border border-slate-700 text-shell-text px-3 py-2 outline-none focus:border-red-500" />
                </div>
                <div>
-                  <label className="text-xs font-bold uppercase tracking-widest text-slate-500">Energy Level</label>
+                  <label className="text-xs font-bold uppercase tracking-widest text-slate-400">Energy Level</label>
                   <select name="energyLevel" defaultValue="medium" className="w-full bg-black border border-slate-700 text-shell-text px-3 py-2 outline-none focus:border-red-500">
                     <option value="low">Low</option>
                     <option value="medium">Medium</option>
@@ -68,44 +68,44 @@ export function AddTaskForm() {
 
             <div className="grid grid-cols-2 gap-4">
               <div>
-                 <label className="text-xs font-bold uppercase tracking-widest text-slate-500">Tags (CSV)</label>
+                 <label className="text-xs font-bold uppercase tracking-widest text-slate-400">Tags (CSV)</label>
                  <input name="tags" placeholder="react, design" className="w-full bg-black border border-slate-700 text-shell-text px-3 py-2 outline-none focus:border-red-500" />
               </div>
               <div>
-                 <label className="text-xs font-bold uppercase tracking-widest text-slate-500">Dependencies (CSV)</label>
+                 <label className="text-xs font-bold uppercase tracking-widest text-slate-400">Dependencies (CSV)</label>
                  <input name="dependencies" placeholder="task1, task2" className="w-full bg-black border border-slate-700 text-shell-text px-3 py-2 outline-none focus:border-red-500" />
               </div>
             </div>
 
             <div className="grid grid-cols-2 gap-4">
                <div>
-                  <label className="text-xs font-bold uppercase tracking-widest text-slate-500">Due Date (Deadline)</label>
+                  <label className="text-xs font-bold uppercase tracking-widest text-slate-400">Due Date (Deadline)</label>
                   <input type="datetime-local" name="dueDate" className="w-full bg-black border border-slate-700 text-shell-text px-3 py-2 outline-none focus:border-red-500 text-sm" />
                </div>
                <div>
-                  <label className="text-xs font-bold uppercase tracking-widest text-slate-500">Reminder Alert</label>
+                  <label className="text-xs font-bold uppercase tracking-widest text-slate-400">Reminder Alert</label>
                   <input type="datetime-local" name="reminderDate" className="w-full bg-black border border-slate-700 text-shell-text px-3 py-2 outline-none focus:border-red-500 text-sm" />
                </div>
             </div>
 
             <div className="grid grid-cols-2 gap-4">
                <div>
-                  <label className="text-xs font-bold uppercase tracking-widest text-slate-500">Source URL</label>
+                  <label className="text-xs font-bold uppercase tracking-widest text-slate-400">Source URL</label>
                   <input name="sourceUrl" placeholder="https://..." className="w-full bg-black border border-slate-700 text-shell-text px-3 py-2 outline-none focus:border-red-500" />
                </div>
                <div>
-                  <label className="text-xs font-bold uppercase tracking-widest text-slate-500">Assigned To</label>
+                  <label className="text-xs font-bold uppercase tracking-widest text-slate-400">Assigned To</label>
                   <input name="assignedTo" placeholder="Self" className="w-full bg-black border border-slate-700 text-shell-text px-3 py-2 outline-none focus:border-red-500" />
                </div>
             </div>
             
             <div className="grid grid-cols-2 gap-4">
                <div className="space-y-1">
-                 <label className="text-xs font-bold uppercase tracking-widest text-slate-500">Status Update</label>
+                 <label className="text-xs font-bold uppercase tracking-widest text-slate-400">Status Update</label>
                  <textarea name="statusUpdate" rows={2} className="w-full bg-black border border-slate-700 text-shell-text px-3 py-1 outline-none focus:border-red-500 text-sm custom-scrollbar resize-none" />
                </div>
                <div className="space-y-1">
-                 <label className="text-xs font-bold uppercase tracking-widest text-slate-500">Blockers</label>
+                 <label className="text-xs font-bold uppercase tracking-widest text-slate-400">Blockers</label>
                  <textarea name="blockers" rows={2} className="w-full bg-black border border-slate-700 text-shell-text px-3 py-1 outline-none focus:border-red-500 text-sm custom-scrollbar resize-none" />
                </div>
             </div>

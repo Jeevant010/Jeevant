@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { login } from "@/lib/actions/auth.actions";
 import { Fingerprint, Lock } from "lucide-react";
 import { useFormStatus } from "react-dom";
@@ -10,9 +11,9 @@ function SubmitButton() {
   return (
     <button 
       disabled={pending}
-      className={`w-full mt-8 py-4 font-mono text-xs font-bold tracking-[0.3em] uppercase transition-all duration-500 border ${pending ? 'bg-red-900/20 border-red-500 text-red-500 animate-pulse' : 'bg-transparent border-shell-border text-shell-muted hover:border-white hover:text-shell-text hover:bg-shell-text/5'}`}
+      className={`mt-6 w-full rounded-lg border py-4 text-sm font-semibold transition-colors ${pending ? 'border-shell-border text-shell-muted animate-pulse' : 'border-[#d8c7a0] bg-[#d8c7a0] text-[#0a0a0b] hover:border-white hover:bg-white'}`}
     >
-      {pending ? "VERIFYING_IDENTITY..." : "INITIATE_HANDSHAKE"}
+      {pending ? "Checking…" : "Sign in"}
     </button>
   );
 }
@@ -27,15 +28,18 @@ export default function LoginPage() {
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(255,255,255,0.03),transparent_50%)] animate-pulse-slow pointer-events-none" />
       <div className="absolute w-full h-[1px] bg-gradient-to-r from-transparent via-white/20 to-transparent top-1/2 -translate-y-1/2" />
       
-      <div className="relative z-10 w-full max-w-md">
+      <div className="relative z-10 w-full max-w-sm">
         
         {/* Icon */}
-        <div className="flex justify-center mb-12">
-          <div className="w-24 h-24 rounded-full border border-shell-border flex items-center justify-center relative">
+        <div className="flex justify-center mb-8">
+          <div className="w-20 h-20 rounded-full border border-shell-border flex items-center justify-center relative">
             <div className="absolute inset-0 border border-shell-border rounded-full animate-ping opacity-20" />
-            <Fingerprint className="w-10 h-10 text-shell-text/50" />
+            <Fingerprint className="w-9 h-9 text-[#d8c7a0]" />
           </div>
         </div>
+
+        <h1 className="mb-2 text-center font-serif text-4xl text-shell-text">Operator login</h1>
+        <p className="mb-8 text-center text-sm text-shell-muted">Private workspace. Enter your access key.</p>
 
         {/* The Form */}
         <form 
@@ -49,16 +53,18 @@ export default function LoginPage() {
             <input 
               name="password" 
               type="password" 
-              placeholder="ENTER ACCESS KEY" 
+              placeholder="Access key"
+              aria-label="Access key"
+              autoComplete="current-password" 
               required
               autoFocus
-              className="w-full bg-shell-bg border-b border-shell-border py-4 text-center text-shell-text text-xl font-mono tracking-[0.5em] focus:outline-none focus:border-white/50 placeholder:text-shell-text/10 transition-colors"
+              className="w-full rounded-lg border border-white/20 bg-shell-surface px-4 py-4 pr-11 text-base text-shell-text outline-none transition-colors placeholder:text-shell-muted focus:border-[#d8c7a0]"
             />
-            <Lock className="w-4 h-4 text-shell-text/20 absolute right-0 top-1/2 -translate-y-1/2 group-focus-within:text-shell-text transition-colors" />
+            <Lock className="w-4 h-4 text-shell-muted absolute right-4 top-1/2 -translate-y-1/2 group-focus-within:text-shell-text transition-colors" />
           </div>
 
           {error && (
-            <div className="mt-6 text-red-500 font-mono text-xs tracking-widest animate-pulse">
+            <div role="alert" className="mt-4 text-sm text-red-400">
                {error}
             </div>
           )}
@@ -66,14 +72,12 @@ export default function LoginPage() {
           <SubmitButton />
         </form>
 
-        <div className="mt-16 text-center">
-           <p className="text-[10px] text-shell-text/20 font-mono">
-             {"SECURE_CONNECTION // "}
-             {new Date().getFullYear()}
-             {" // JEEVANT_OS"}
-           </p>
+        <div className="mt-10 text-center">
+          <Link href="/" className="text-sm text-shell-muted transition-colors hover:text-shell-text">
+            ← Back to the public site
+          </Link>
         </div>
       </div>
     </div>
   );
-}
+}

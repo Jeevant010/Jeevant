@@ -4,6 +4,7 @@
 
 import type { ResolvedAccount } from "./accounts";
 import { safeFetch } from "@/lib/http/fetch";
+import { whatsappNumber } from "@/lib/phone";
 
 export interface MessageResult {
   ok: boolean;
@@ -11,10 +12,6 @@ export interface MessageResult {
   detail: string;
   url?: string;
   provider?: string;
-}
-
-function digits(value: string): string {
-  return value.replace(/[^0-9]/g, "");
 }
 
 function cfg(account: ResolvedAccount | null | undefined, key: string, envKey: string): string {
@@ -83,7 +80,7 @@ export async function sendWhatsApp(
   body: string,
   account?: ResolvedAccount | null
 ): Promise<MessageResult> {
-  const target = digits(to);
+  const target = whatsappNumber(to);
 
   if (!whatsappConfigured(account)) {
     const webhook = await sendViaWebhook("whatsapp", target, body);

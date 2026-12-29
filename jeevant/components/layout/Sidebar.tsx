@@ -153,7 +153,7 @@ export default function Sidebar({ isExpanded, toggleSidebar, isMobile }: Sidebar
 
 // Small helper for headers
 function SectionHeader({ label }: { label: string }) {
-  return <div className="mb-2 mt-2 px-4 text-[9px] font-bold uppercase tracking-[0.3em] text-shell-muted/70 whitespace-nowrap">{label}</div>;
+  return <div className="mb-2 mt-2 px-4 text-[10px] font-bold uppercase tracking-[0.3em] text-shell-muted whitespace-nowrap">{label}</div>;
 }
 
 // Sidebar Item

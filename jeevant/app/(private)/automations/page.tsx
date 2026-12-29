@@ -65,14 +65,14 @@ export default async function AutomationsPage() {
               Create workflow
             </button>
           </form>
-          <p className="mt-4 border-t border-white/5 pt-3 text-[10px] uppercase tracking-widest text-shell-muted/70">
+          <p className="mt-4 border-t border-white/5 pt-3 text-[10px] uppercase tracking-widest text-shell-muted">
             Scheduled workflows run when <code>/api/cron/worker</code> is hit.
           </p>
         </aside>
 
         <section className="space-y-3">
           {workflows.length === 0 && (
-            <div className="panel-cyber p-8 text-center text-[11px] uppercase tracking-widest text-shell-muted/60">
+            <div className="panel-cyber p-8 text-center text-[11px] uppercase tracking-widest text-shell-muted">
               No workflows yet. Create one from a template.
             </div>
           )}
@@ -83,7 +83,7 @@ export default async function AutomationsPage() {
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
                     <span
-                      className={`border px-2 py-0.5 text-[9px] font-bold uppercase tracking-widest ${
+                      className={`border px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest ${
                         workflow.enabled
                           ? "border-emerald-700/60 bg-emerald-950/20 text-emerald-300"
                           : "border-white/10 bg-white/5 text-shell-muted"
@@ -91,7 +91,7 @@ export default async function AutomationsPage() {
                     >
                       {workflow.enabled ? "enabled" : "paused"}
                     </span>
-                    <span className="flex items-center gap-1 text-[9px] uppercase tracking-widest text-shell-muted">
+                    <span className="flex items-center gap-1 text-[10px] uppercase tracking-widest text-shell-muted">
                       <Clock className="h-3 w-3" />
                       {workflow.trigger === "schedule" ? `every ${workflow.intervalMinutes}m` : "manual"}
                     </span>
@@ -124,7 +124,7 @@ export default async function AutomationsPage() {
 
               <div className="mt-4 flex flex-wrap gap-2">
                 {(workflow.steps || []).map((step: any, index: number) => (
-                  <span key={step._id || index} className="border border-white/10 px-2 py-1 text-[9px] uppercase tracking-widest text-shell-muted">
+                  <span key={step._id || index} className="border border-white/10 px-2 py-1 text-[10px] uppercase tracking-widest text-shell-muted">
                     {index + 1}. {step.type}
                   </span>
                 ))}
@@ -132,7 +132,7 @@ export default async function AutomationsPage() {
 
               {workflow.webhookKey && (
                 <div className="mt-3 border border-white/5 bg-black/40 p-2">
-                  <div className="text-[9px] uppercase tracking-widest text-shell-muted">Inbound webhook</div>
+                  <div className="text-[10px] uppercase tracking-widest text-shell-muted">Inbound webhook</div>
                   <code className="mt-1 block break-all text-[10px] text-[#c8b48a]">
                     /api/hooks/{workflow.webhookKey}
                   </code>
@@ -144,10 +144,10 @@ export default async function AutomationsPage() {
                 if (!history.length) return null;
                 return (
                   <div className="mt-4 border-t border-white/5 pt-3">
-                    <div className="mb-1 text-[9px] uppercase tracking-widest text-shell-muted">Run history</div>
+                    <div className="mb-1 text-[10px] uppercase tracking-widest text-shell-muted">Run history</div>
                     {history.map((run: any) => (
                       <div key={run._id} className="mb-2 border border-white/5 p-2">
-                        <div className="flex items-center justify-between text-[9px] uppercase tracking-widest">
+                        <div className="flex items-center justify-between text-[10px] uppercase tracking-widest">
                           <span className={run.status === "success" ? "text-emerald-400" : "text-rose-400"}>{run.status}</span>
                           <span className="text-shell-muted">{new Date(run.startedAt).toLocaleString()}</span>
                         </div>
@@ -165,7 +165,7 @@ export default async function AutomationsPage() {
 
               {Array.isArray(workflow.lastResult) && workflow.lastResult.length > 0 && (
                 <div className="mt-4 border-t border-white/5 pt-3">
-                  <div className="mb-1 text-[9px] uppercase tracking-widest text-shell-muted">Last run</div>
+                  <div className="mb-1 text-[10px] uppercase tracking-widest text-shell-muted">Last run</div>
                   {workflow.lastResult.map((result: any, index: number) => (
                     <div key={index} className="flex items-start gap-2 text-[11px]">
                       <span className={result.ok ? "text-emerald-400" : "text-rose-400"}>{result.ok ? "✓" : "✗"}</span>

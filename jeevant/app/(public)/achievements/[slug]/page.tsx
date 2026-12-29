@@ -48,7 +48,7 @@ export default async function AchievementDossier({ params }: { params: Promise<{
           
           <div className="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
             <div>
-               <div className={cn("inline-flex items-center gap-2 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.3em] mb-4 border bg-shell-bg", theme.border, theme.text)}>
+               <div className={cn("inline-flex items-center gap-2 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.3em] mb-4 border bg-shell-bg", theme.border, theme.text)}>
                  <Shield className="w-3 h-3" /> 
                  CATEGORY: {achievement.category || "GENERAL INTELLIGENCE"}
                </div>
@@ -61,7 +61,7 @@ export default async function AchievementDossier({ params }: { params: Promise<{
             </div>
 
             <div className="flex flex-col gap-3 min-w-[200px] border border-shell-border p-4 bg-shell-bg/50">
-               <div className="text-[10px] uppercase font-bold text-shell-muted tracking-widest border-b border-shell-border pb-2 flex items-center gap-2">
+               <div className="text-[11px] uppercase font-bold text-shell-muted tracking-widest border-b border-shell-border pb-2 flex items-center gap-2">
                  <Calendar className="w-3 h-3" /> Timeline
                </div>
                <div className="font-mono text-sm font-bold text-shell-text">
@@ -77,7 +77,7 @@ export default async function AchievementDossier({ params }: { params: Promise<{
             <div className="flex flex-col gap-4">
               {achievement.issuer && (
                 <div>
-                  <div className="text-[10px] uppercase font-bold text-shell-muted tracking-widest mb-1 flex items-center gap-2">
+                  <div className="text-[11px] uppercase font-bold text-shell-muted tracking-widest mb-1 flex items-center gap-2">
                     <Trophy className="w-3 h-3" /> ISSUER / ORGANIZATION
                   </div>
                   <div className="text-sm font-bold">{achievement.issuer}</div>
@@ -85,7 +85,7 @@ export default async function AchievementDossier({ params }: { params: Promise<{
               )}
               {achievement.score && (
                 <div>
-                  <div className="text-[10px] uppercase font-bold text-shell-muted tracking-widest mb-1 flex items-center gap-2">
+                  <div className="text-[11px] uppercase font-bold text-shell-muted tracking-widest mb-1 flex items-center gap-2">
                     <Star className="w-3 h-3" /> PERFORMANCE SCORE
                   </div>
                   <div className="text-sm font-bold">{achievement.score}</div>
@@ -93,7 +93,7 @@ export default async function AchievementDossier({ params }: { params: Promise<{
               )}
               {achievement.credentialId && (
                 <div>
-                  <div className="text-[10px] uppercase font-bold text-shell-muted tracking-widest mb-1 flex items-center gap-2">
+                  <div className="text-[11px] uppercase font-bold text-shell-muted tracking-widest mb-1 flex items-center gap-2">
                     <Medal className="w-3 h-3" /> CREDENTIAL ID
                   </div>
                   <div className="text-sm font-mono">{achievement.credentialId}</div>
@@ -104,12 +104,12 @@ export default async function AchievementDossier({ params }: { params: Promise<{
             <div className="flex flex-col gap-4">
               {(achievement.skills?.length > 0 || achievement.techStack?.length > 0) && (
                 <div>
-                  <div className="w-full text-[10px] uppercase font-bold text-shell-muted tracking-widest mb-1 flex items-center gap-2">
+                  <div className="w-full text-[11px] uppercase font-bold text-shell-muted tracking-widest mb-1 flex items-center gap-2">
                     <Shield className="w-3 h-3" /> SKILLS / TECHNOLOGIES
                   </div>
                   <div className="flex flex-wrap gap-2">
                     {[...(achievement.skills || []), ...(achievement.techStack || [])].map((t: string, i: number) => (
-                      <span key={i} className={cn("text-[10px] font-mono font-bold px-2 py-1 border", theme.border, theme.bgMuted, theme.text)}>
+                      <span key={i} className={cn("text-[11px] font-mono font-bold px-2 py-1 border", theme.border, theme.bgMuted, theme.text)}>
                         {t}
                       </span>
                     ))}

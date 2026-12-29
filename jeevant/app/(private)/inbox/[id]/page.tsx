@@ -76,7 +76,7 @@ export default async function MailPage({ params }: { params: Promise<{ id: strin
           <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.22em] text-shell-muted">
             <Reply className="h-4 w-4" /> Draft a reply
           </div>
-          <label className="mt-3 block text-[9px] uppercase tracking-[0.16em] text-shell-muted">
+          <label className="mt-3 block text-[10px] uppercase tracking-[0.16em] text-shell-muted">
             Optional instruction
           </label>
           <textarea
@@ -91,7 +91,7 @@ export default async function MailPage({ params }: { params: Promise<{ id: strin
           >
             <Reply className="h-3.5 w-3.5" /> Queue reply draft
           </button>
-          <p className="mt-3 border-t border-white/5 pt-3 text-[9px] uppercase leading-5 tracking-[0.12em] text-shell-muted/70">
+          <p className="mt-3 border-t border-white/5 pt-3 text-[10px] uppercase leading-5 tracking-[0.12em] text-shell-muted">
             Drafted in your style and queued in approvals. Nothing sends from this page.
           </p>
         </form>

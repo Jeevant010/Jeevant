@@ -125,9 +125,9 @@ export default async function JourneyPage() {
           <div className="grid grid-cols-2 gap-4">
             {life.stats.map((stat) => (
               <div key={stat.label} className="border border-[var(--line)] p-4">
-                <p className="text-[9px] uppercase tracking-[0.22em] text-[var(--muted)]">{stat.label}</p>
+                <p className="text-[11px] uppercase tracking-[0.22em] text-[var(--muted)]">{stat.label}</p>
                 <p className="mt-1 font-serif text-3xl leading-none">{stat.value}</p>
-                <p className="mt-1 text-[8px] uppercase tracking-[0.16em] text-[var(--muted)]/70">{stat.detail}</p>
+                <p className="mt-1 text-[11px] uppercase tracking-[0.16em] text-[var(--muted)]">{stat.detail}</p>
               </div>
             ))}
           </div>
@@ -142,7 +142,7 @@ export default async function JourneyPage() {
               <section key={year} className="ledger-year">
                 <div className="ledger-sticky">
                   <div className="ledger-year-number">{year}</div>
-                  <p className="mt-2 text-[9px] uppercase tracking-[0.24em] text-[var(--muted)]">
+                  <p className="mt-2 text-[11px] uppercase tracking-[0.24em] text-[var(--muted)]">
                     {yearEvents.filter((event) => event.kind === "role").length} roles ·{" "}
                     {yearEvents.filter((event) => event.kind === "mark").length} marks
                   </p>
@@ -155,10 +155,10 @@ export default async function JourneyPage() {
                       className={`ledger-event ${event.chapter ? "ledger-event-chapter" : ""}`}
                     >
                       <div className="flex flex-wrap items-baseline justify-between gap-2">
-                        <p className="text-[9px] uppercase tracking-[0.24em] text-[var(--signal)]">
+                        <p className="text-[11px] uppercase tracking-[0.24em] text-[var(--signal)]">
                           {event.kind === "chapter" ? "Chapter" : event.kind === "role" ? "Role" : "Mark"} · {event.when}
                         </p>
-                        <p className="text-[9px] uppercase tracking-[0.18em] text-[var(--muted)]">{event.org}</p>
+                        <p className="text-[11px] uppercase tracking-[0.18em] text-[var(--muted)]">{event.org}</p>
                       </div>
                       <h2
                         className={`mt-2 tracking-[-0.03em] ${
@@ -171,7 +171,7 @@ export default async function JourneyPage() {
                       {event.tags.length > 0 && (
                         <ul className="mt-3 flex flex-wrap gap-x-3 gap-y-1">
                           {event.tags.map((tag) => (
-                            <li key={tag} className="text-[9px] uppercase tracking-[0.16em] text-[var(--muted)]/80">
+                            <li key={tag} className="text-[11px] uppercase tracking-[0.16em] text-[var(--muted)]">
                               {tag}
                             </li>
                           ))}

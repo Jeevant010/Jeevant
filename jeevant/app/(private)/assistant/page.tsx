@@ -35,7 +35,7 @@ export default async function AssistantPage() {
           <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.25em] text-shell-muted">
             <Brain className="h-4 w-4" /> Teach memory ({memories.length})
           </div>
-          <p className="mt-3 text-[10px] uppercase leading-5 tracking-[0.14em] text-shell-muted/70">
+          <p className="mt-3 text-[10px] uppercase leading-5 tracking-[0.14em] text-shell-muted">
             Durable facts injected into every planning call. Keep them short and true.
           </p>
           <input
@@ -61,7 +61,7 @@ export default async function AssistantPage() {
             <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.25em] text-shell-muted">
               <Brain className="h-4 w-4" /> Stored facts
             </div>
-            <span className="text-[9px] uppercase tracking-[0.16em] text-shell-muted/60">{memories.length} on file</span>
+            <span className="text-[10px] uppercase tracking-[0.16em] text-shell-muted">{memories.length} on file</span>
           </div>
 
           <div className="mt-4 grid gap-2 sm:grid-cols-2">
@@ -77,7 +77,7 @@ export default async function AssistantPage() {
               </div>
             ))}
             {memories.length === 0 && (
-              <p className="py-4 text-center text-[10px] uppercase tracking-widest text-shell-muted/60 sm:col-span-2">
+              <p className="py-4 text-center text-[10px] uppercase tracking-widest text-shell-muted sm:col-span-2">
                 Nothing stored yet.
               </p>
             )}

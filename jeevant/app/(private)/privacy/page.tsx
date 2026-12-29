@@ -68,7 +68,7 @@ export default async function PrivacyPage({
             <li>Bridge links: deleted at expiry; raw tokens are never stored.</li>
             <li>Service worker: private routes and API responses are never cached.</li>
           </ul>
-          <p className="mt-3 border-t border-white/5 pt-3 text-[9px] uppercase leading-5 tracking-[0.12em] text-shell-muted/70">
+          <p className="mt-3 border-t border-white/5 pt-3 text-[10px] uppercase leading-5 tracking-[0.12em] text-shell-muted">
             Change the windows with RETENTION_CHAT_DAYS, RETENTION_AUDIT_DAYS, and RETENTION_OUTBOUND_DAYS. Rotating
             ADMIN_SECRET makes old encrypted credentials unreadable.
           </p>
@@ -121,7 +121,7 @@ export default async function PrivacyPage({
         </section>
       </div>
 
-      <p className="mt-6 text-[9px] uppercase leading-5 tracking-[0.12em] text-shell-muted/60">
+      <p className="mt-6 text-[10px] uppercase leading-5 tracking-[0.12em] text-shell-muted">
         Full policy in docs/PRIVACY.md. Deleting here does not remove data already sent to Groq, Google, or a messaging
         provider.
       </p>

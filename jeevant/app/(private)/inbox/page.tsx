@@ -71,7 +71,7 @@ export default async function InboxPage({
                 <p className="mt-1 truncate text-sm font-semibold text-shell-text">{message.subject}</p>
                 <p className="mt-1 line-clamp-2 text-[11px] leading-5 text-shell-muted">{message.snippet}</p>
               </div>
-              <span className="shrink-0 text-[9px] uppercase tracking-[0.12em] text-shell-muted/60">
+              <span className="shrink-0 text-[10px] uppercase tracking-[0.12em] text-shell-muted">
                 {shortDate(message.date)}
               </span>
             </div>
@@ -79,7 +79,7 @@ export default async function InboxPage({
         ))}
 
         {result.ok && result.messages.length === 0 ? (
-          <p className="panel-cyber p-8 text-center text-[10px] uppercase tracking-[0.16em] text-shell-muted/60">
+          <p className="panel-cyber p-8 text-center text-[10px] uppercase tracking-[0.16em] text-shell-muted">
             No messages matched.
           </p>
         ) : null}

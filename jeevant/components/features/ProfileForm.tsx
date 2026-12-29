@@ -54,34 +54,34 @@ export default function ProfileForm({ profile }: { profile: any }) {
 
         <div className="grid grid-cols-2 gap-4">
           <div className="space-y-1 col-span-2">
-            <label className="text-xs uppercase font-bold text-slate-500">Display Name</label>
+            <label className="text-xs uppercase font-bold text-slate-400">Display Name</label>
             <input name="name" defaultValue={profile.name} className="w-full bg-[#0a0a0a] border border-slate-800 rounded p-3 text-white outline-none focus:border-emerald-500" />
           </div>
 
           <div className="space-y-1 col-span-2">
-            <label className="text-xs uppercase font-bold text-slate-500">Tagline / Title</label>
+            <label className="text-xs uppercase font-bold text-slate-400">Tagline / Title</label>
             <textarea name="title" defaultValue={profile.title} className="w-full bg-[#0a0a0a] border border-slate-800 rounded p-3 text-white outline-none focus:border-emerald-500 h-20 resize-y" />
           </div>
 
           <div className="space-y-1 col-span-2">
-            <label className="text-xs uppercase font-bold text-slate-500">Bio</label>
+            <label className="text-xs uppercase font-bold text-slate-400">Bio</label>
             <textarea name="bio" defaultValue={profile.bio} className="w-full bg-[#0a0a0a] border border-slate-800 rounded p-3 text-white outline-none focus:border-emerald-500 h-28 resize-y" />
           </div>
           
           <div className="space-y-1">
-            <label className="text-xs uppercase font-bold text-slate-500">Current Focus</label>
+            <label className="text-xs uppercase font-bold text-slate-400">Current Focus</label>
             <input name="currentFocus" defaultValue={profile.currentFocus} className="w-full bg-[#0a0a0a] border border-slate-800 rounded p-3 text-white outline-none focus:border-emerald-500" />
           </div>
           
           <div className="space-y-1">
-            <label className="text-xs uppercase font-bold text-slate-500">Availability</label>
+            <label className="text-xs uppercase font-bold text-slate-400">Availability</label>
             <input name="availability" defaultValue={profile.availability} placeholder="Open to work..." className="w-full bg-[#0a0a0a] border border-slate-800 rounded p-3 text-white outline-none focus:border-emerald-500" />
           </div>
         </div>
 
         <div className="space-y-1 mt-8">
           <div className="flex justify-between items-end border-b border-slate-800 pb-2 mb-4">
-            <label className="text-xs uppercase font-bold text-slate-500">Tactical Stats ({stats.length})</label>
+            <label className="text-xs uppercase font-bold text-slate-400">Tactical Stats ({stats.length})</label>
             <button type="button" onClick={addStat} className="text-emerald-500 hover:text-emerald-400 flex items-center gap-1 text-xs font-bold uppercase"><Plus className="w-3 h-3" /> Add</button>
           </div>
           
@@ -94,7 +94,7 @@ export default function ProfileForm({ profile }: { profile: any }) {
                   <input placeholder="Label (e.g. CGPA)" value={stat.label} onChange={(e) => updateStat(i, "label", e.target.value)} className="w-full bg-transparent border-b border-slate-800 text-white text-xs p-1 outline-none focus:border-emerald-500" />
                   <input placeholder="Value (e.g. 8.89/10)" value={stat.value} onChange={(e) => updateStat(i, "value", e.target.value)} className="w-full bg-transparent text-emerald-400 font-mono text-sm p-1 outline-none" />
                 </div>
-                <button type="button" onClick={() => removeStat(i)} className="text-slate-600 hover:text-red-500 p-2"><Trash2 className="w-4 h-4" /></button>
+                <button type="button" onClick={() => removeStat(i)} className="text-slate-400 hover:text-red-500 p-2"><Trash2 className="w-4 h-4" /></button>
               </div>
             ))}
           </div>
@@ -109,54 +109,54 @@ export default function ProfileForm({ profile }: { profile: any }) {
 
         <div className="grid grid-cols-2 gap-4">
           <div className="space-y-1 col-span-2">
-            <label className="text-xs uppercase font-bold text-slate-500">Status Message (Home)</label>
+            <label className="text-xs uppercase font-bold text-slate-400">Status Message (Home)</label>
             <input name="status" defaultValue={profile.status} className="w-full bg-[#0a0a0a] border border-slate-800 rounded p-3 text-cyan-400 font-mono text-sm outline-none focus:border-cyan-500" />
           </div>
 
           <div className="space-y-1">
-            <label className="text-xs uppercase font-bold text-slate-500">Avatar URL</label>
+            <label className="text-xs uppercase font-bold text-slate-400">Avatar URL</label>
             <input name="avatarUrl" defaultValue={profile.avatarUrl} className="w-full bg-[#0a0a0a] border border-slate-800 rounded p-3 text-white outline-none focus:border-emerald-500 text-sm" />
           </div>
 
           <div className="space-y-1">
-            <label className="text-xs uppercase font-bold text-slate-500">Resume Link (PDF)</label>
+            <label className="text-xs uppercase font-bold text-slate-400">Resume Link (PDF)</label>
             <input name="resumeLink" defaultValue={profile.resumeLink} className="w-full bg-[#0a0a0a] border border-slate-800 rounded p-3 text-white outline-none focus:border-emerald-500 text-sm" />
           </div>
           
           <div className="space-y-1">
-            <label className="text-xs uppercase font-bold text-slate-500">Email</label>
+            <label className="text-xs uppercase font-bold text-slate-400">Email</label>
             <input name="email" type="email" defaultValue={profile.email} className="w-full bg-[#0a0a0a] border border-slate-800 rounded p-3 text-white outline-none focus:border-emerald-500 text-sm" />
           </div>
           
           <div className="space-y-1">
-            <label className="text-xs uppercase font-bold text-slate-500">Phone</label>
+            <label className="text-xs uppercase font-bold text-slate-400">Phone</label>
             <input name="phone" defaultValue={profile.phone} className="w-full bg-[#0a0a0a] border border-slate-800 rounded p-3 text-white outline-none focus:border-emerald-500 text-sm" />
           </div>
           
           <div className="space-y-1">
-            <label className="text-xs uppercase font-bold text-slate-500">Location</label>
+            <label className="text-xs uppercase font-bold text-slate-400">Location</label>
             <input name="location" defaultValue={profile.location} className="w-full bg-[#0a0a0a] border border-slate-800 rounded p-3 text-white outline-none focus:border-emerald-500 text-sm" />
           </div>
           
           <div className="space-y-1">
-            <label className="text-xs uppercase font-bold text-slate-500">GitHub Username</label>
+            <label className="text-xs uppercase font-bold text-slate-400">GitHub Username</label>
             <input name="githubUsername" defaultValue={profile.githubUsername} className="w-full bg-[#0a0a0a] border border-slate-800 rounded p-3 text-white outline-none focus:border-emerald-500 text-sm" />
           </div>
 
           <div className="space-y-1">
-            <label className="text-xs uppercase font-bold text-slate-500">LinkedIn URL</label>
+            <label className="text-xs uppercase font-bold text-slate-400">LinkedIn URL</label>
             <input name="linkedinUrl" defaultValue={profile.linkedinUrl} className="w-full bg-[#0a0a0a] border border-slate-800 rounded p-3 text-white outline-none focus:border-emerald-500 text-sm" />
           </div>
           
           <div className="space-y-1">
-            <label className="text-xs uppercase font-bold text-slate-500">Twitter URL</label>
+            <label className="text-xs uppercase font-bold text-slate-400">Twitter URL</label>
             <input name="twitterUrl" defaultValue={profile.twitterUrl} className="w-full bg-[#0a0a0a] border border-slate-800 rounded p-3 text-white outline-none focus:border-emerald-500 text-sm" />
           </div>
         </div>
 
         <div className="space-y-1 mt-6 border-t border-slate-800 pt-6">
           <div className="flex justify-between items-end border-b border-slate-800 pb-2 mb-4">
-            <label className="text-xs uppercase font-bold text-slate-500 flex items-center gap-2">Dynamic Social Links ({links.length})</label>
+            <label className="text-xs uppercase font-bold text-slate-400 flex items-center gap-2">Dynamic Social Links ({links.length})</label>
             <button type="button" onClick={addLink} className="text-emerald-500 hover:text-emerald-400 flex items-center gap-1 text-xs font-bold uppercase"><Plus className="w-3 h-3" /> Add Link</button>
           </div>
           
@@ -169,7 +169,7 @@ export default function ProfileForm({ profile }: { profile: any }) {
                   <input placeholder="Platform (e.g. Medium, YouTube)" value={link.platform} onChange={(e) => updateLink(i, "platform", e.target.value)} className="w-full bg-transparent border-b border-slate-800 text-white text-xs p-1 outline-none focus:border-emerald-500" />
                   <input placeholder="URL" value={link.url} onChange={(e) => updateLink(i, "url", e.target.value)} className="w-full bg-transparent text-emerald-400 font-mono text-sm p-1 outline-none" />
                 </div>
-                <button type="button" onClick={() => removeLink(i)} className="text-slate-600 hover:text-red-500 p-2"><Trash2 className="w-4 h-4" /></button>
+                <button type="button" onClick={() => removeLink(i)} className="text-slate-400 hover:text-red-500 p-2"><Trash2 className="w-4 h-4" /></button>
               </div>
             ))}
           </div>
@@ -177,7 +177,7 @@ export default function ProfileForm({ profile }: { profile: any }) {
 
         <div className="space-y-1 mt-8 flex-1">
           <div className="flex justify-between items-end border-b border-slate-800 pb-2 mb-4">
-            <label className="text-xs uppercase font-bold text-slate-500 flex items-center gap-2"><Cpu className="w-4 h-4"/> Skills & Experience ({skills.length})</label>
+            <label className="text-xs uppercase font-bold text-slate-400 flex items-center gap-2"><Cpu className="w-4 h-4"/> Skills & Experience ({skills.length})</label>
             <button type="button" onClick={addSkill} className="text-emerald-500 hover:text-emerald-400 flex items-center gap-1 text-xs font-bold uppercase"><Plus className="w-3 h-3" /> Add Skill</button>
           </div>
           
@@ -191,10 +191,10 @@ export default function ProfileForm({ profile }: { profile: any }) {
                   <input placeholder="Category (e.g. AI, Web Dev)" value={skill.category} onChange={(e) => updateSkill(i, "category", e.target.value)} className="w-full bg-transparent border-b border-slate-800 text-white text-xs p-1 outline-none focus:border-emerald-500 col-span-1" />
                   <div className="flex items-center gap-2 col-span-1 border-b border-slate-800 px-1">
                     <input type="number" placeholder="Years" value={skill.years} onChange={(e) => updateSkill(i, "years", Number(e.target.value))} className="w-full bg-transparent text-emerald-400 font-mono text-sm p-1 outline-none" />
-                    <span className="text-[10px] text-slate-600 uppercase">YRS</span>
+                    <span className="text-[10px] text-slate-400 uppercase">YRS</span>
                   </div>
                 </div>
-                <button type="button" onClick={() => removeSkill(i)} className="text-slate-600 hover:text-red-500 p-2"><Trash2 className="w-4 h-4" /></button>
+                <button type="button" onClick={() => removeSkill(i)} className="text-slate-400 hover:text-red-500 p-2"><Trash2 className="w-4 h-4" /></button>
               </div>
             ))}
           </div>

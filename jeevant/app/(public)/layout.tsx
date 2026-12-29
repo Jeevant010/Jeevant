@@ -34,6 +34,7 @@ export default async function PublicLayout({
               <Link href="/about" className="transition hover:text-shell-text">Profile</Link>
               <Link href="/journey" className="transition hover:text-shell-text">Journey</Link>
               <Link href="/projects" className="transition hover:text-shell-text">Projects</Link>
+              <Link href="/lab" className="transition hover:text-shell-text">Code Lab</Link>
               <Link href="/research" className="transition hover:text-shell-text">Research</Link>
               <Link href="/library" className="transition hover:text-shell-text">Library</Link>
             </div>

@@ -74,6 +74,7 @@ const ROUTE_THEMES: { prefix: string; theme: PageThemeId }[] = [
   { prefix: "/messages", theme: "tactical" },
   { prefix: "/automations", theme: "tactical" },
   { prefix: "/contact", theme: "tactical" },
+  { prefix: "/lab", theme: "tactical" },
   { prefix: "/login", theme: "tactical" },
   { prefix: "/", theme: "tactical" },
 ];

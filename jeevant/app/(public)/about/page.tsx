@@ -40,19 +40,19 @@ export default async function AboutPage() {
 
             <dl className="mt-8 grid grid-cols-2 gap-4">
               <div>
-                <dt className="text-[9px] uppercase tracking-[0.22em] text-[var(--muted)]">School</dt>
+                <dt className="text-[11px] uppercase tracking-[0.22em] text-[var(--muted)]">School</dt>
                 <dd className="mt-1 text-sm leading-6">{profile.education.school}</dd>
               </div>
               <div>
-                <dt className="text-[9px] uppercase tracking-[0.22em] text-[var(--muted)]">Degree</dt>
+                <dt className="text-[11px] uppercase tracking-[0.22em] text-[var(--muted)]">Degree</dt>
                 <dd className="mt-1 text-sm leading-6">{profile.education.degree}</dd>
               </div>
               <div>
-                <dt className="text-[9px] uppercase tracking-[0.22em] text-[var(--muted)]">Founder</dt>
+                <dt className="text-[11px] uppercase tracking-[0.22em] text-[var(--muted)]">Founder</dt>
                 <dd className="mt-1 text-sm leading-6">{profile.company.name}</dd>
               </div>
               <div>
-                <dt className="text-[9px] uppercase tracking-[0.22em] text-[var(--muted)]">Email</dt>
+                <dt className="text-[11px] uppercase tracking-[0.22em] text-[var(--muted)]">Email</dt>
                 <dd className="mt-1 text-sm leading-6">
                   <a href={`mailto:${profile.email}`} className="underline underline-offset-4">
                     {profile.email}
@@ -103,7 +103,7 @@ export default async function AboutPage() {
           <div className="mt-8">
             {profile.skills.map((row) => (
               <div key={row.group} className="rule-row">
-                <p className="text-[10px] uppercase tracking-[0.22em] text-[var(--signal)]">{row.group}</p>
+                <p className="text-[11px] uppercase tracking-[0.22em] text-[var(--signal)]">{row.group}</p>
                 <p className="text-sm leading-7 text-[var(--paper)]/85">{row.items}</p>
               </div>
             ))}
@@ -119,7 +119,7 @@ export default async function AboutPage() {
               {profile.company.metrics.map((metric) => (
                 <div key={metric.label} className="border border-[var(--line)] px-4 py-3">
                   <div className="font-serif text-3xl leading-none">{metric.value}</div>
-                  <div className="mt-1 text-[9px] uppercase tracking-[0.18em] text-[var(--muted)]">{metric.label}</div>
+                  <div className="mt-1 text-[11px] uppercase tracking-[0.18em] text-[var(--muted)]">{metric.label}</div>
                 </div>
               ))}
             </div>

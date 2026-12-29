@@ -63,7 +63,7 @@ export default function PrivateShell({
                 </p>
                 <h1 className="private-title mt-2">{title}</h1>
                 {description ? (
-                  <p className="mt-2 hidden max-w-2xl text-[11px] uppercase tracking-[0.16em] text-shell-muted/80 sm:block">{description}</p>
+                  <p className="mt-2 hidden max-w-2xl text-[11px] uppercase tracking-[0.16em] text-shell-muted sm:block">{description}</p>
                 ) : null}
               </div>
             </div>
