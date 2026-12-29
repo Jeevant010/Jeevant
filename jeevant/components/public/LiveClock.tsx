@@ -19,7 +19,7 @@ export default function LiveClock({ label = "Surat, India" }: { label?: string }
   }, []);
 
   return (
-    <span className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.26em] text-[var(--muted)]">
+    <span className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.26em] text-[var(--muted)]">
       <span className="live-dot" />
       {label} · {time} IST
     </span>
