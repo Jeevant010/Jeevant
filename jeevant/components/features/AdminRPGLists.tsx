@@ -136,14 +136,14 @@ function QuestItem({ quest }: { quest: any }) {
 
           {quest.reasonForLeaving && (
             <div className="text-xs italic text-[#8a7045] mb-3 border-l-2 border-[#3a3028] pl-2">
-              <span className="font-bold uppercase tracking-widest text-yellow-600/50 text-[9px] block">Debrief (Reason for leaving)</span>
+              <span className="font-bold uppercase tracking-widest text-yellow-600/50 text-[10px] block">Debrief (Reason for leaving)</span>
               {quest.reasonForLeaving}
             </div>
           )}
 
           {quest.achievements?.length > 0 && (
             <div className="mb-3 bg-[#2a2420] border border-[#3a3028] p-3 rounded">
-               <span className="font-bold uppercase tracking-widest text-yellow-600/70 text-[9px] block mb-2 border-b border-[#3a3028] pb-1">Key Achievements</span>
+               <span className="font-bold uppercase tracking-widest text-yellow-600/70 text-[10px] block mb-2 border-b border-[#3a3028] pb-1">Key Achievements</span>
                <ul className="list-disc list-inside text-xs text-[#8a7045] space-y-1">
                  {quest.achievements.map((ach: string, i: number) => <li key={i}>{ach}</li>)}
                </ul>
@@ -375,13 +375,13 @@ function LootItem({ item }: { item: any }) {
             <div className="flex flex-col gap-2 mb-3">
               {item.impact && (
                 <div className="bg-[#2a2420] border border-[#3a3028] p-3 rounded">
-                  <span className="text-[9px] uppercase tracking-widest font-bold text-blue-400/70 block mb-1">Impact</span>
+                  <span className="text-[10px] uppercase tracking-widest font-bold text-blue-400/70 block mb-1">Impact</span>
                   <div className="text-xs text-[#8a7045] whitespace-pre-wrap">{item.impact}</div>
                 </div>
               )}
               {item.lessonsLearned && (
                 <div className="bg-[#2a2420] border border-[#3a3028] p-3 rounded">
-                  <span className="text-[9px] uppercase tracking-widest font-bold text-blue-400/70 block mb-1">Lessons Learned</span>
+                  <span className="text-[10px] uppercase tracking-widest font-bold text-blue-400/70 block mb-1">Lessons Learned</span>
                   <div className="text-xs text-[#8a7045] whitespace-pre-wrap">{item.lessonsLearned}</div>
                 </div>
               )}
