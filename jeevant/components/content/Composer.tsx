@@ -89,7 +89,7 @@ export default function Composer() {
               type="datetime-local"
               className="border border-shell-border bg-black px-3 py-2 text-sm text-shell-text outline-none focus:border-[color:var(--accent)]"
             />
-            <span className="text-[10px] uppercase tracking-widest text-shell-muted/70">Schedule for later (queues it)</span>
+            <span className="text-[10px] uppercase tracking-widest text-shell-muted">Schedule for later (queues it)</span>
           </label>
         </div>
 
