@@ -65,7 +65,7 @@ export default function NotFound() {
         </div>
         
         {/* Footer HUD */}
-        <div className="mt-12 text-[10px] font-mono text-shell-muted/50 flex justify-between items-center border-t border-shell-border/50 pt-4">
+        <div className="mt-12 text-[10px] font-mono text-shell-muted flex justify-between items-center border-t border-shell-border/50 pt-4">
           <span className="flex items-center gap-2 uppercase tracking-widest"><Terminal className="w-3 h-3" /> Connection: Lost</span>
           <span className="uppercase tracking-widest animate-pulse text-red-500/60">Trace Failed</span>
         </div>
