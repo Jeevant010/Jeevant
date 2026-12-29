@@ -7,6 +7,11 @@ import { mobileJson, mobileOptions, requireMobileAuth, unauthorized } from "@/li
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
+// Without this the phone app's request is refused before it is ever sent.
+export async function OPTIONS(request: NextRequest) {
+  return mobileOptions(request);
+}
+
 // The phone executes SMS/calls natively (or opens WhatsApp with a prefilled
 // draft) after the user taps once. This endpoint records that outcome and
 // updates the approval. It does not trigger a second server-side send.
