@@ -48,7 +48,7 @@ export default function CinematicHome({ life }: { life: LifeData }) {
               {profile.bio}
             </p>
 
-            <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 text-[10px] uppercase tracking-[0.22em] text-[var(--muted)]">
+            <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] uppercase tracking-[0.22em] text-[var(--muted)]">
               <span>{profile.education.school}</span>
               <span className="h-3 w-px bg-[var(--line)]" />
               <span>{profile.education.when}</span>
@@ -60,6 +60,9 @@ export default function CinematicHome({ life }: { life: LifeData }) {
               <a href="#life" className="palace-cta palace-cta-solid">
                 Enter the life <ArrowUpRight className="h-4 w-4" />
               </a>
+              <Link href="/lab" className="palace-cta">
+                Try the Code Lab
+              </Link>
               <Link href="/projects" className="palace-cta">
                 The record
               </Link>
@@ -77,7 +80,7 @@ export default function CinematicHome({ life }: { life: LifeData }) {
             <dl className="mt-10 grid max-w-2xl grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-4">
               {stats.map((stat, index) => (
                 <div key={stat.label} className="border-l border-[var(--line)] pl-4">
-                  <dt className="text-[9px] uppercase tracking-[0.24em] text-[var(--muted)]">{stat.label}</dt>
+                  <dt className="text-[11px] uppercase tracking-[0.24em] text-[var(--muted)]">{stat.label}</dt>
                   <dd className="mt-1 font-serif text-4xl leading-none tracking-[-0.04em]">
                     {/^\d+$/.test(stat.value) ? (
                       <CountUp value={Number(stat.value)} duration={1200 + index * 180} />
@@ -85,7 +88,7 @@ export default function CinematicHome({ life }: { life: LifeData }) {
                       stat.value
                     )}
                   </dd>
-                  <p className="mt-1 text-[9px] uppercase tracking-[0.16em] text-[var(--muted)]/70">{stat.detail}</p>
+                  <p className="mt-1 text-[11px] uppercase tracking-[0.16em] text-[var(--muted)]">{stat.detail}</p>
                 </div>
               ))}
             </dl>
@@ -96,9 +99,9 @@ export default function CinematicHome({ life }: { life: LifeData }) {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={profile.avatar} alt={profile.name} />
               <figcaption className="absolute inset-x-6 bottom-6 z-10">
-                <p className="text-[9px] uppercase tracking-[0.3em] text-[var(--signal)]">Founder · engineer</p>
+                <p className="text-[11px] uppercase tracking-[0.3em] text-[var(--signal)]">Founder · engineer</p>
                 <p className="mt-1 font-serif text-3xl leading-none tracking-[-0.03em]">{profile.name}</p>
-                <p className="mt-2 text-[10px] uppercase tracking-[0.2em] text-white/60">
+                <p className="mt-2 text-[11px] uppercase tracking-[0.2em] text-white/60">
                   {profile.location} · {profile.company.status}
                 </p>
               </figcaption>
@@ -110,7 +113,7 @@ export default function CinematicHome({ life }: { life: LifeData }) {
 
         <a
           href="#life"
-          className="absolute bottom-7 left-1/2 z-10 -translate-x-1/2 text-[9px] uppercase tracking-[0.34em] text-[var(--muted)]"
+          className="absolute bottom-7 left-1/2 z-10 -translate-x-1/2 text-[11px] uppercase tracking-[0.34em] text-[var(--muted)]"
         >
           Scroll into the life ↓
         </a>
@@ -208,7 +211,7 @@ export default function CinematicHome({ life }: { life: LifeData }) {
               <li key={mark.slug + index} className="group border-t border-[var(--line)] py-4">
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <p className="text-[9px] uppercase tracking-[0.24em] text-[var(--signal)]">
+                    <p className="text-[11px] uppercase tracking-[0.24em] text-[var(--signal)]">
                       {mark.platform || "Mark"} · {mark.date ? new Date(mark.date).getFullYear() : "—"}
                     </p>
                     <h3 className="mt-1 text-sm font-medium leading-5 text-[var(--paper)] transition group-hover:text-[var(--signal)]">
@@ -216,7 +219,7 @@ export default function CinematicHome({ life }: { life: LifeData }) {
                     </h3>
                     <p className="mt-1 text-[11px] leading-5 text-[var(--muted)]">{mark.description}</p>
                   </div>
-                  <span className="font-serif text-xl text-[var(--muted)]/50">{String(index + 1).padStart(2, "0")}</span>
+                  <span className="font-serif text-xl text-[var(--muted)]">{String(index + 1).padStart(2, "0")}</span>
                 </div>
               </li>
             ))}
@@ -247,13 +250,13 @@ export default function CinematicHome({ life }: { life: LifeData }) {
           </div>
 
           <div className="border border-[var(--line)] bg-black/30 p-6 backdrop-blur">
-            <p className="text-[9px] uppercase tracking-[0.28em] text-[var(--muted)]">In the workshop</p>
+            <p className="text-[11px] uppercase tracking-[0.28em] text-[var(--muted)]">In the workshop</p>
             <ul className="mt-5 space-y-4">
               {building.map((project) => (
                 <li key={project.slug} className="flex items-start justify-between gap-4 border-b border-[var(--line)] pb-4">
                   <div>
                     <p className="text-sm text-[var(--paper)]">{project.title}</p>
-                    <p className="mt-1 text-[10px] uppercase tracking-[0.16em] text-[var(--muted)]">
+                    <p className="mt-1 text-[11px] uppercase tracking-[0.16em] text-[var(--muted)]">
                       {project.stack.slice(0, 3).join(" · ")}
                     </p>
                   </div>
@@ -261,7 +264,7 @@ export default function CinematicHome({ life }: { life: LifeData }) {
                 </li>
               ))}
             </ul>
-            <p className="mt-5 text-[10px] uppercase tracking-[0.2em] text-[var(--muted)]">
+            <p className="mt-5 text-[11px] uppercase tracking-[0.2em] text-[var(--muted)]">
               {profile.currentFocus}
             </p>
           </div>
@@ -282,7 +285,7 @@ function ProjectCard({ project, index }: { project: LiveProject; index: number }
       rel={external ? "noreferrer" : undefined}
       className="record-card group flex flex-col p-6 sm:p-7"
     >
-      <div className="flex items-center justify-between text-[9px] uppercase tracking-[0.24em] text-[var(--muted)]">
+      <div className="flex items-center justify-between text-[11px] uppercase tracking-[0.24em] text-[var(--muted)]">
         <span className="text-[var(--signal)]">{project.lane}</span>
         <span>{project.status}</span>
       </div>
@@ -290,12 +293,12 @@ function ProjectCard({ project, index }: { project: LiveProject; index: number }
         {project.title}
       </h3>
       <p className="mt-3 flex-1 text-[13px] leading-6 text-[var(--muted)]">{project.description}</p>
-      <div className="mt-6 flex flex-wrap gap-x-3 gap-y-1 text-[9px] uppercase tracking-[0.18em] text-[var(--muted)]">
+      <div className="mt-6 flex flex-wrap gap-x-3 gap-y-1 text-[11px] uppercase tracking-[0.18em] text-[var(--muted)]">
         {project.stack.slice(0, 4).map((tech) => (
           <span key={tech}>{tech}</span>
         ))}
       </div>
-      <span className="mt-5 inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.2em] text-[var(--paper)] transition group-hover:text-[var(--signal)]">
+      <span className="mt-5 inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-[var(--paper)] transition group-hover:text-[var(--signal)]">
         {project.repo ? "Open repository" : project.live ? "Open live" : "Open dossier"}
         <ArrowUpRight className="h-3.5 w-3.5 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
       </span>
@@ -310,7 +313,7 @@ function ChapterScene({ chapter }: { chapter: LifeChapter }) {
   if (chapter.tone === "origin") {
     return (
       <div className={`scene scene-origin p-6 sm:p-8`}>
-        <div className="flex items-center gap-2 text-[9px] uppercase tracking-[0.26em] text-[var(--muted)]">
+        <div className="flex items-center gap-2 text-[11px] uppercase tracking-[0.26em] text-[var(--muted)]">
           <span className="h-2 w-2 rounded-full bg-[#b98a6a]" />
           <span className="h-2 w-2 rounded-full bg-[#d8c7a0]" />
           <span className="h-2 w-2 rounded-full bg-[#98a89c]" />
@@ -336,7 +339,7 @@ function ChapterScene({ chapter }: { chapter: LifeChapter }) {
           ].map(([value, label]) => (
             <div key={label} className="border border-[var(--line)] p-3">
               <div className="font-serif text-2xl">{value}</div>
-              <div className="mt-1 text-[8px] uppercase tracking-[0.2em] text-[var(--muted)]">{label}</div>
+              <div className="mt-1 text-[11px] uppercase tracking-[0.2em] text-[var(--muted)]">{label}</div>
             </div>
           ))}
         </div>
@@ -347,7 +350,7 @@ function ChapterScene({ chapter }: { chapter: LifeChapter }) {
   if (chapter.tone === "first") {
     return (
       <div className="scene scene-first p-6 sm:p-8">
-        <p className="text-[9px] uppercase tracking-[0.26em] text-[var(--muted)]">National leaderboard · 2024</p>
+        <p className="text-[11px] uppercase tracking-[0.26em] text-[var(--muted)]">National leaderboard · 2024</p>
         <div className="mt-7 space-y-5">
           {[
             { label: "HackOdisha 4.0", note: "top 5% nationally", width: 92 },
@@ -355,7 +358,7 @@ function ChapterScene({ chapter }: { chapter: LifeChapter }) {
             { label: "First public repos", note: "shipped", width: 64 },
           ].map((row) => (
             <div key={row.label}>
-              <div className="flex items-baseline justify-between text-[10px] uppercase tracking-[0.16em]">
+              <div className="flex items-baseline justify-between text-[11px] uppercase tracking-[0.16em]">
                 <span className="text-[var(--paper)]">{row.label}</span>
                 <span className="text-[var(--muted)]">{row.note}</span>
               </div>
@@ -366,7 +369,7 @@ function ChapterScene({ chapter }: { chapter: LifeChapter }) {
           ))}
         </div>
         <div className="mt-8 border border-[var(--line)] p-4">
-          <p className="text-[9px] uppercase tracking-[0.24em] text-[var(--signal)]">The lesson</p>
+          <p className="text-[11px] uppercase tracking-[0.24em] text-[var(--signal)]">The lesson</p>
           <p className="mt-2 text-sm leading-6 text-[var(--muted)]">
             The work can survive contact with the outside. Ship it early enough to find out.
           </p>
@@ -388,15 +391,15 @@ function ChapterScene({ chapter }: { chapter: LifeChapter }) {
           </div>
           <div className="absolute inset-[22%] grid place-items-center rounded-full border border-[var(--signal)]/40 bg-black/30 text-center">
             <div>
-              <p className="text-[8px] uppercase tracking-[0.24em] text-[var(--muted)]">granted</p>
+              <p className="text-[11px] uppercase tracking-[0.24em] text-[var(--muted)]">granted</p>
               <p className="mt-1 font-serif text-2xl leading-none">SSIP 2.0</p>
-              <p className="mt-1 text-[8px] uppercase tracking-[0.2em] text-[var(--signal)]">Gujarat</p>
+              <p className="mt-1 text-[11px] uppercase tracking-[0.2em] text-[var(--signal)]">Gujarat</p>
             </div>
           </div>
         </div>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           {["GDG AI/ML lead", "AdaptiveGrade", "CrowdStats", "Innov-AI-Thon"].map((chip) => (
-            <span key={chip} className="border border-[var(--line)] px-2.5 py-1 text-[9px] uppercase tracking-[0.16em] text-[var(--muted)]">
+            <span key={chip} className="border border-[var(--line)] px-2.5 py-1 text-[11px] uppercase tracking-[0.16em] text-[var(--muted)]">
               {chip}
             </span>
           ))}
@@ -415,10 +418,10 @@ function ChapterScene({ chapter }: { chapter: LifeChapter }) {
           ["2 papers", "in progress", "now"],
         ].map(([value, label, when]) => (
           <div key={label} className="flex min-h-[9rem] flex-col justify-between bg-[#0a0a0b] p-5">
-            <span className="text-[8px] uppercase tracking-[0.24em] text-[var(--muted)]">{when}</span>
+            <span className="text-[11px] uppercase tracking-[0.24em] text-[var(--muted)]">{when}</span>
             <div>
               <p className="font-serif text-3xl leading-none tracking-[-0.03em]">{value}</p>
-              <p className="mt-2 text-[9px] uppercase tracking-[0.18em] text-[var(--signal)]">{label}</p>
+              <p className="mt-2 text-[11px] uppercase tracking-[0.18em] text-[var(--signal)]">{label}</p>
             </div>
           </div>
         ))}
@@ -432,7 +435,7 @@ function ChapterScene({ chapter }: { chapter: LifeChapter }) {
         <span className="palace-kicker">
           <span className="live-dot" /> live
         </span>
-        <span className="text-[9px] uppercase tracking-[0.2em] text-[var(--muted)]">operator OS</span>
+        <span className="text-[11px] uppercase tracking-[0.2em] text-[var(--muted)]">operator OS</span>
       </div>
       <div className="py-10">
         <p className="font-serif text-[clamp(2.4rem,5vw,4rem)] leading-[0.9] tracking-[-0.05em]">
@@ -445,7 +448,7 @@ function ChapterScene({ chapter }: { chapter: LifeChapter }) {
           the work, not another chat box.
         </p>
       </div>
-      <div className="flex items-center justify-between border-t border-[var(--line)] pt-4 text-[9px] uppercase tracking-[0.2em] text-[var(--muted)]">
+      <div className="flex items-center justify-between border-t border-[var(--line)] pt-4 text-[11px] uppercase tracking-[0.2em] text-[var(--muted)]">
         <span>Groq · Whisper · MongoDB</span>
         <span className="text-[var(--signal)]">open the console →</span>
       </div>
